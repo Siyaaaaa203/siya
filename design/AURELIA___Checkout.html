@@ -1,0 +1,550 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURELIA — Checkout</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7ba94a5dcb0b10d3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-purple': '#6E5188',
+        'soft-lavender': '#C8B5D9',
+        'warm-cream': '#F7F2E9',
+        'pure-white': '#FFFFFF',
+        'champagne-gold': '#C5A46D',
+        'charcoal': '#29252D',
+        'primary': '#6E5188',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F1DBFF',
+        'on-primary-container': '#290D41',
+        'secondary': '#C8B5D9',
+        'on-secondary': '#221631',
+        'tertiary': '#C5A46D',
+        'on-tertiary': '#271900',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F7F2E9',
+        'surface-container': '#EFE8DC',
+        'surface-container-high': '#E6DDD0',
+        'on-surface': '#29252D',
+        'on-surface-variant': '#4A454E',
+        'outline': '#7B757F',
+        'outline-variant': '#E8E0EB',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '48px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-hover': '450ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'image-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Announcement Bar -->
+  <div class="bg-primary text-on-primary px-page-margin-mobile lg:px-page-margin py-2.5 text-center">
+    <p data-design-text-token="body-sm" class="font-body text-body-sm tracking-wide">
+      Complimentary shipping on orders over $95 · Discover the New Silk Radiance Collection
+    </p>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+    <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="../homepage/Homepage.html" class="font-display text-headline-md text-on-surface tracking-widest uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+        <span data-design-text-token="headline-md">AURELIA</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="../homepage/Homepage.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">Home</a>
+        <a href="../skincare/Skincare.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">Skincare</a>
+        <a href="../makeup/Makeup.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">Makeup</a>
+        <a href="../new-arrivals/NewArrivals.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">New Arrivals</a>
+        <a href="../bestsellers/Bestsellers.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">Bestsellers</a>
+        <a href="../about-us/AboutUs.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">About Us</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../my-account/MyAccount.html" aria-label="My Account" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface transition-colors duration-state-change hover:bg-surface-container-low hover:text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_outline</span>
+        </a>
+        <a href="../shopping-bag/ShoppingBag.html" aria-label="Shopping Bag" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface transition-colors duration-state-change hover:bg-surface-container-low hover:text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+          <span class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+            <span data-design-text-token="label-sm">3</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Checkout Step Header -->
+    <section class="bg-surface-container-low border-b border-outline-variant py-8">
+      <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Secure Atelier Checkout</span>
+          <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-on-surface mt-1">Complete Your Order</h1>
+        </div>
+        <ol class="flex flex-wrap items-center gap-3 font-label text-label-sm uppercase">
+          <li class="text-on-surface-variant"><a href="../shopping-bag/ShoppingBag.html" class="hover:text-primary">1. Bag</a></li>
+          <li aria-hidden="true" class="text-outline">/</li>
+          <li id="step-details-indicator" class="text-primary border-b border-primary pb-0.5">2. Delivery &amp; Payment</li>
+          <li aria-hidden="true" class="text-outline">/</li>
+          <li id="step-confirm-indicator" class="text-on-surface-variant">3. Confirmation</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Checkout Form View -->
+    <section id="checkout-form-view" class="py-section">
+      <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin">
+        <form id="checkout-form" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Left Column: Customer, Shipping, Payment -->
+          <div class="lg:col-span-7 flex flex-col gap-10">
+
+            <!-- 1. Contact Information -->
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">1. Contact Information</h2>
+                <a href="../my-account/MyAccount.html" data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase hover:underline">Signed in as Camille Laurent</a>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label for="co-email" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase">Email Address</label>
+                  <input id="co-email" type="email" required value="camille.laurent@example.com" class="px-3.5 py-2.5 bg-surface border border-outline rounded-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="co-phone" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase">Phone Number</label>
+                  <input id="co-phone" type="tel" required value="+1 (212) 555-0182" class="px-3.5 py-2.5 bg-surface border border-outline rounded-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Delivery Address -->
+            <div class="flex flex-col gap-4">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface border-b border-outline-variant pb-3">2. Delivery Address</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label for="co-fname" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase">First Name</label>
+                  <input id="co-fname" type="text" required value="Camille" class="px-3.5 py-2.5 bg-surface border border-outline rounded-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="co-lname" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase">Last Name</label>
+                  <input id="co-lname" type="text" required value="Laurent" class="px-3.5 py-2.5 bg-surface border border-outline rounded-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </div>
+                <div class="sm:col-span-2 flex flex-col gap-1.5">
+                  <label for="co-address" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase">Street Address</label>
+                  <input id="co-address" type="text" required value="418 Mercer Street, Apt 6B" class="px-3.5 py-2.5 bg-surface border border-outline rounded-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="co-city" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase">City</label>
+                  <input id="co-city" type="text" required value="New York" class="px-3.5 py-2.5 bg-surface border border-outline rounded-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="co-state" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase">State</label>
+                    <input id="co-state" type="text" required value="NY" class="px-3.5 py-2.5 bg-surface border border-outline rounded-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="co-zip" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase">Postal Code</label>
+                    <input id="co-zip" type="text" required value="10013" class="px-3.5 py-2.5 bg-surface border border-outline rounded-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Shipping Method -->
+            <div class="flex flex-col gap-4">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface border-b border-outline-variant pb-3">3. Delivery Method</h2>
+              <div class="flex flex-col gap-3">
+                <label class="flex items-center justify-between p-4 bg-surface-container-low border border-primary rounded-sm cursor-pointer">
+                  <div class="flex items-center gap-3">
+                    <input type="radio" name="shipping-method" value="0" checked class="text-primary focus:ring-primary">
+                    <div>
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface block">Complimentary Atelier Standard</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">3–5 business days · Signature linen packaging</span>
+                    </div>
+                  </div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary uppercase">Free</span>
+                </label>
+
+                <label class="flex items-center justify-between p-4 bg-surface border border-outline-variant rounded-sm cursor-pointer hover:border-outline">
+                  <div class="flex items-center gap-3">
+                    <input type="radio" name="shipping-method" value="18" class="text-primary focus:ring-primary">
+                    <div>
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface block">Priority Express Courier</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">1–2 business days · Insured air transit</span>
+                    </div>
+                  </div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">$18.00</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 4. Payment Method -->
+            <div class="flex flex-col gap-4">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface border-b border-outline-variant pb-3">4. Payment Method</h2>
+
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                <button type="button" data-pay="card" class="pay-tab py-2.5 px-3 rounded-sm border border-primary bg-primary text-on-primary font-label text-label-sm uppercase">Card</button>
+                <button type="button" data-pay="upi" class="pay-tab py-2.5 px-3 rounded-sm border border-outline-variant bg-surface text-on-surface font-label text-label-sm uppercase hover:border-primary">UPI</button>
+                <button type="button" data-pay="netbanking" class="pay-tab py-2.5 px-3 rounded-sm border border-outline-variant bg-surface text-on-surface font-label text-label-sm uppercase hover:border-primary">Net Banking</button>
+                <button type="button" data-pay="wallet" class="pay-tab py-2.5 px-3 rounded-sm border border-outline-variant bg-surface text-on-surface font-label text-label-sm uppercase hover:border-primary">Wallets</button>
+                <button type="button" data-pay="cod" class="pay-tab py-2.5 px-3 rounded-sm border border-outline-variant bg-surface text-on-surface font-label text-label-sm uppercase hover:border-primary">Cash on Delivery</button>
+              </div>
+
+              <!-- Card Panel -->
+              <div id="pay-panel-card" class="pay-panel bg-surface-container-low border border-outline-variant rounded-sm p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="sm:col-span-2 flex flex-col gap-1.5">
+                  <label for="card-num" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase">Card Number</label>
+                  <input id="card-num" type="text" value="4532 •••• •••• 8841" class="px-3.5 py-2.5 bg-surface border border-outline rounded-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="card-exp" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase">Expiry Date</label>
+                  <input id="card-exp" type="text" value="09 / 29" class="px-3.5 py-2.5 bg-surface border border-outline rounded-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="card-cvc" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase">Security Code</label>
+                  <input id="card-cvc" type="text" value="412" class="px-3.5 py-2.5 bg-surface border border-outline rounded-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </div>
+              </div>
+
+              <!-- UPI Panel -->
+              <div id="pay-panel-upi" hidden class="pay-panel bg-surface-container-low border border-outline-variant rounded-sm p-5 flex flex-col gap-3">
+                <label for="upi-id" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase">UPI ID / VPA</label>
+                <input id="upi-id" type="text" placeholder="camille@okicici" class="px-3.5 py-2.5 bg-surface border border-outline rounded-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">You will receive a verification prompt on your preferred UPI app.</p>
+              </div>
+
+              <!-- Net Banking Panel -->
+              <div id="pay-panel-netbanking" hidden class="pay-panel bg-surface-container-low border border-outline-variant rounded-sm p-5 flex flex-col gap-3">
+                <label for="bank-select" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase">Select Bank</label>
+                <select id="bank-select" class="px-3.5 py-2.5 bg-surface border border-outline rounded-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  <option>Chase Private Client</option>
+                  <option>Citibank</option>
+                  <option>HSBC Premier</option>
+                  <option>HDFC Bank</option>
+                  <option>ICICI Bank</option>
+                </select>
+              </div>
+
+              <!-- Wallets Panel -->
+              <div id="pay-panel-wallet" hidden class="pay-panel bg-surface-container-low border border-outline-variant rounded-sm p-5 flex flex-col gap-3">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Express Digital Wallets</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="flex items-center gap-3 p-3 bg-surface border border-outline rounded-sm cursor-pointer">
+                    <input type="radio" name="wallet-opt" checked class="text-primary focus:ring-primary">
+                    <span data-design-text-token="body-md" class="font-body text-body-md">Apple Pay</span>
+                  </label>
+                  <label class="flex items-center gap-3 p-3 bg-surface border border-outline rounded-sm cursor-pointer">
+                    <input type="radio" name="wallet-opt" class="text-primary focus:ring-primary">
+                    <span data-design-text-token="body-md" class="font-body text-body-md">Google Pay</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- COD Panel -->
+              <div id="pay-panel-cod" hidden class="pay-panel bg-surface-container-low border border-outline-variant rounded-sm p-5">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Pay upon delivery by cash or contactless terminal with our courier.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Order Summary -->
+          <aside class="lg:col-span-5 bg-surface-container-low border border-outline-variant rounded-sm p-6 lg:sticky lg:top-28 flex flex-col gap-6">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface border-b border-outline-variant pb-4">Order Summary (3)</h2>
+
+            <div class="flex flex-col gap-4 divide-y divide-outline-variant">
+              <div class="flex items-center gap-4">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5AuXk5dfxQtu6DQgWzmYp4ZLzUwKKrSvdOgDSx1mgLZ1ZFh1wwZ14mRXJFnop0FulCzqVhWPrAOayIMpVKGCEsWY-UTQxRo3hOLcUjIdVyd-u20kD79bk5n1P7EbOS0XfiHpcCkSBmGW4nM1gXm6zwNvZ-YSKDiaMfp7lG1WmRMHI1oiiVJ4P63Q7xXbhOuriTq2x2wBeUm3OfrmUvbcAnvRx_OTeKkJ43Kc4JZzHbyBNCEU" alt="Lumière Cellular Renewal Serum" class="w-16 h-20 object-cover rounded-sm bg-surface" data-stitch-original-src="eb14dbe0e3c32bb6===../../images/prod_serum.jpg">
+                <div class="flex-1 min-w-0">
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Lumière Cellular Renewal Serum</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Qty 1 · 30 ml</p>
+                </div>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">$110.00</span>
+              </div>
+
+              <div class="pt-4 flex items-center gap-4">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcD8y7GSBI5jACSItmWjdj54BRjVUgOEFCeRZhkyfugdrHmO1kwsXmex4PD20rBaijXXjeINoDiANnqDBtrnuRApDH70bFtypdOUVgWHwNkhBSzsIJF-7u5rGVuAyfWepaps869oKnQUwRT4L46HugWAT1NHjnMt4S7S_7NnsXA5nn5vyTYxCyTpACttcWei4XAYSg79btTisVwub-V_iDfdfxxVIaFxkoivnDT-PW0YH3oeW6ei99" alt="Velours Satin Lipstick" class="w-16 h-20 object-cover rounded-sm bg-surface" data-stitch-original-src="1636fd180e121570===../../images/prod_lipstick.jpg">
+                <div class="flex-1">
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Velours Satin Lipstick</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Qty 1 · 04 Rosewood Atelier</p>
+                </div>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">$42.00</span>
+              </div>
+
+              <div class="pt-4 flex items-center gap-4">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBO7cN4DZmaw2sshHXwP8-bL2dkLKl9KWZea7CHhc2np9dS1o8yuJaQIHJfcyxtY8oZf6Ofl2Fuh7HsSRNff5ZcISToFJ08rZb7Hf7r4nmmmqJQUaiH7lm_GxPuI86n1bSCOzKkZMUBJWOb-IthQzMaMyviHDvtjqyhUVy9JgI4-TnRlC4dXVWnD0nXCaoeq-FTCVWjDAFaNbNJV3Oo4P36RVgMsGBjUHIB-F1ELsCOaKikSw4" alt="Crème de Nuit Restorative Moisturiser" class="w-16 h-20 object-cover rounded-sm bg-surface" data-stitch-original-src="6fdbd94d539adf9d===../../images/prod_cream.jpg">
+                <div class="flex-1">
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Crème de Nuit Restorative Moisturiser</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Qty 1 · 50 ml</p>
+                </div>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">$94.00</span>
+              </div>
+            </div>
+
+            <!-- Discount Code -->
+            <div class="flex gap-2 pt-2 border-t border-outline-variant">
+              <input id="co-promo" type="text" placeholder="Discount code (AURELIA15)" class="flex-1 px-3.5 py-2.5 bg-surface border border-outline rounded-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <button id="co-apply-promo" type="button" class="px-4 py-2.5 rounded-sm border border-primary text-primary font-label text-label-lg uppercase hover:bg-primary hover:text-on-primary transition-colors">
+                <span data-design-text-token="label-lg">Apply</span>
+              </button>
+            </div>
+            <p id="co-promo-msg" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-primary -mt-3"></p>
+
+            <div class="flex flex-col gap-2.5 pt-3 border-t border-outline-variant font-body text-body-md">
+              <div class="flex justify-between">
+                <span data-design-text-token="body-md" class="text-on-surface-variant">Subtotal</span>
+                <span data-design-text-token="body-md" class="text-on-surface tabular-nums">$246.00</span>
+              </div>
+              <div id="co-discount-row" hidden class="flex justify-between text-primary">
+                <span data-design-text-token="body-md">Discount (15%)</span>
+                <span data-design-text-token="body-md" class="tabular-nums">-$36.90</span>
+              </div>
+              <div class="flex justify-between">
+                <span data-design-text-token="body-md" class="text-on-surface-variant">Delivery</span>
+                <span id="co-shipping-cost" data-design-text-token="body-md" class="text-primary">Complimentary</span>
+              </div>
+              <div class="flex justify-between">
+                <span data-design-text-token="body-md" class="text-on-surface-variant">Estimated Tax</span>
+                <span id="co-tax" data-design-text-token="body-md" class="text-on-surface tabular-nums">$19.68</span>
+              </div>
+              <div class="flex justify-between pt-3 border-t border-outline-variant">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Total</span>
+                <span id="co-total" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tabular-nums">$265.68</span>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full inline-flex items-center justify-center px-6 py-3.5 rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors">
+              <span data-design-text-token="label-lg">Place Order</span>
+            </button>
+          </aside>
+        </form>
+      </div>
+    </section>
+
+    <!-- Order Confirmation View -->
+    <section id="checkout-confirmation-view" hidden class="py-section">
+      <div class="max-w-2xl mx-auto px-page-margin-mobile text-center flex flex-col items-center gap-6">
+        <div class="w-16 h-16 rounded-full bg-primary-container text-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">check_circle</span>
+        </div>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Order Confirmed · #AUR-2026-8419</span>
+        <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-on-surface">Thank You, Camille</h2>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">
+          Your AURELIA ritual is being prepared at our atelier. A confirmation email has been sent to <strong class="text-on-surface">camille.laurent@example.com</strong>.
+        </p>
+
+        <div class="w-full bg-surface-container-low border border-outline-variant rounded-sm p-6 text-left grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Shipping To</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface mt-1">Camille Laurent<br>418 Mercer Street, Apt 6B<br>New York, NY 10013</p>
+          </div>
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Estimated Arrival</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface mt-1">Dec 24 – Dec 26, 2026<br>Signature Linen Gift Box Included</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-4 pt-2">
+          <a href="../my-account/MyAccount.html" class="inline-flex items-center justify-center px-6 py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors">
+            <span data-design-text-token="label-lg">Track in My Account</span>
+          </a>
+          <a href="../homepage/Homepage.html" class="inline-flex items-center justify-center px-6 py-3 rounded-sm border border-primary text-primary font-label text-label-lg uppercase tracking-wider hover:bg-surface-container-low transition-colors">
+            <span data-design-text-token="label-lg">Return to Homepage</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-charcoal text-pure-white pt-section pb-10">
+    <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-12 border-b border-outline">
+        <div class="md:col-span-4 flex flex-col gap-3">
+          <span data-design-text-token="headline-md" class="font-display text-headline-md tracking-widest uppercase text-pure-white">AURELIA</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-lavender max-w-xs">
+            The Art of Everyday Beauty. Luxury skincare and colour cosmetics crafted for modern rituals.
+          </p>
+        </div>
+        <div class="md:col-span-2 flex flex-col gap-3">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-champagne-gold uppercase">Shop</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-pure-white">
+            <li><a href="../skincare/Skincare.html" class="hover:text-soft-lavender transition-colors">Skincare</a></li>
+            <li><a href="../makeup/Makeup.html" class="hover:text-soft-lavender transition-colors">Makeup</a></li>
+            <li><a href="../new-arrivals/NewArrivals.html" class="hover:text-soft-lavender transition-colors">New Arrivals</a></li>
+            <li><a href="../bestsellers/Bestsellers.html" class="hover:text-soft-lavender transition-colors">Bestsellers</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-3">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-champagne-gold uppercase">Brand</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-pure-white">
+            <li><a href="../about-us/AboutUs.html" class="hover:text-soft-lavender transition-colors">About Us</a></li>
+            <li><a href="../beauty-journal/BeautyJournal.html" class="hover:text-soft-lavender transition-colors">Beauty Journal</a></li>
+            <li><a href="../my-account/MyAccount.html" class="hover:text-soft-lavender transition-colors">My Account</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-3">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-champagne-gold uppercase">Customer Care</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-pure-white">
+            <li><a href="../contact-us/ContactUs.html" class="hover:text-soft-lavender transition-colors">Contact Us</a></li>
+            <li><a href="../contact-us/ContactUs.html#faq" class="hover:text-soft-lavender transition-colors">Shipping &amp; Returns</a></li>
+            <li><a href="../contact-us/ContactUs.html" class="hover:text-soft-lavender transition-colors">Instagram · @aureliabeauty</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-body-sm text-soft-lavender">
+        <p data-design-text-token="body-sm">© 2026 AURELIA Beauty. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="../contact-us/ContactUs.html" class="hover:text-pure-white transition-colors">Privacy Policy</a>
+          <a href="../contact-us/ContactUs.html" class="hover:text-pure-white transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var subtotal = 246;
+      var discountRate = 0;
+      var shippingCost = 0;
+
+      function updateTotals() {
+        var discount = subtotal * discountRate;
+        var taxable = subtotal - discount;
+        var tax = taxable * 0.08;
+        var total = taxable + shippingCost + tax;
+
+        document.getElementById('co-discount-row').hidden = discount === 0;
+        document.getElementById('co-shipping-cost').textContent = shippingCost === 0 ? 'Complimentary' : '$' + shippingCost.toFixed(2);
+        document.getElementById('co-tax').textContent = '$' + tax.toFixed(2);
+        document.getElementById('co-total').textContent = '$' + total.toFixed(2);
+      }
+
+      document.querySelectorAll('input[name="shipping-method"]').forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          shippingCost = parseFloat(radio.value);
+          updateTotals();
+        });
+      });
+
+      document.getElementById('co-apply-promo').addEventListener('click', function () {
+        var code = document.getElementById('co-promo').value.trim().toUpperCase();
+        var msg = document.getElementById('co-promo-msg');
+        msg.hidden = false;
+        if (code === 'AURELIA15') {
+          discountRate = 0.15;
+          msg.textContent = '15% AURELIA15 discount applied.';
+          msg.className = 'font-body text-body-sm text-primary -mt-3';
+          updateTotals();
+        } else {
+          msg.textContent = 'Try AURELIA15 for 15% off.';
+          msg.className = 'font-body text-body-sm text-error -mt-3';
+        }
+      });
+
+      document.querySelectorAll('.pay-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-pay');
+          document.querySelectorAll('.pay-tab').forEach(function (t) {
+            t.className = 'pay-tab py-2.5 px-3 rounded-sm border border-outline-variant bg-surface text-on-surface font-label text-label-sm uppercase hover:border-primary';
+          });
+          tab.className = 'pay-tab py-2.5 px-3 rounded-sm border border-primary bg-primary text-on-primary font-label text-label-sm uppercase';
+          document.querySelectorAll('.pay-panel').forEach(function (p) { p.hidden = true; });
+          document.getElementById('pay-panel-' + target).hidden = false;
+        });
+      });
+
+      document.getElementById('checkout-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('checkout-form-view').hidden = true;
+        document.getElementById('checkout-confirmation-view').hidden = false;
+        document.getElementById('step-details-indicator').className = 'text-on-surface-variant';
+        document.getElementById('step-confirm-indicator').className = 'text-primary border-b border-primary pb-0.5';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+
+
+</body></html>

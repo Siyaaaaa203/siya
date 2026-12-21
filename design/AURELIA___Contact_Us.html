@@ -1,0 +1,368 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURELIA — Contact Us</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7ba94a5dcb0b10d3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-purple': '#6E5188',
+        'soft-lavender': '#C8B5D9',
+        'warm-cream': '#F7F2E9',
+        'pure-white': '#FFFFFF',
+        'champagne-gold': '#C5A46D',
+        'charcoal': '#29252D',
+        'primary': '#6E5188',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F1DBFF',
+        'on-primary-container': '#290D41',
+        'secondary': '#C8B5D9',
+        'on-secondary': '#221631',
+        'tertiary': '#C5A46D',
+        'on-tertiary': '#271900',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F7F2E9',
+        'surface-container': '#EFE8DC',
+        'surface-container-high': '#E6DDD0',
+        'on-surface': '#29252D',
+        'on-surface-variant': '#4A454E',
+        'outline': '#7B757F',
+        'outline-variant': '#E8E0EB',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '48px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-hover': '450ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'image-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Announcement Bar -->
+  <div class="bg-primary text-on-primary px-page-margin-mobile lg:px-page-margin py-2.5 text-center">
+    <p data-design-text-token="body-sm" class="font-body text-body-sm tracking-wide">
+      Complimentary shipping on orders over $95 · Discover the New Silk Radiance Collection
+    </p>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+    <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="../homepage/Homepage.html" class="font-display text-headline-md text-on-surface tracking-widest uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+        <span data-design-text-token="headline-md">AURELIA</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="../homepage/Homepage.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">Home</a>
+        <a href="../skincare/Skincare.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">Skincare</a>
+        <a href="../makeup/Makeup.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">Makeup</a>
+        <a href="../new-arrivals/NewArrivals.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">New Arrivals</a>
+        <a href="../bestsellers/Bestsellers.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">Bestsellers</a>
+        <a href="../about-us/AboutUs.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">About Us</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../skincare/Skincare.html" aria-label="Search products" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+        </a>
+        <a href="../my-account/MyAccount.html" aria-label="My Account" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_outline</span>
+        </a>
+        <a href="../my-account/MyAccount.html#wishlist" aria-label="Wishlist" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite_border</span>
+        </a>
+        <a href="../shopping-bag/ShoppingBag.html" aria-label="Shopping Bag" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+          <span class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+            <span data-design-text-token="label-sm">3</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Header -->
+    <section class="bg-surface-container-low border-b border-outline-variant py-12">
+      <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin flex flex-col gap-3 max-w-2xl">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">AURELIA Concierge</span>
+        <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-on-surface">At Your Service</h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">
+          Whether you need tailored shade guidance, ritual consultations, or assistance with an existing order, our beauty concierge is here to help.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact Form & Support Details -->
+    <section class="py-section">
+      <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Contact Form -->
+        <div class="lg:col-span-7 bg-surface border border-outline-variant rounded-sm p-6 sm:p-8 flex flex-col gap-6">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Send a Message</h2>
+
+          <form id="contact-form" class="flex flex-col gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="ct-name" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase">Full Name</label>
+                <input id="ct-name" type="text" required placeholder="Camille Laurent" class="px-3.5 py-2.5 bg-surface border border-outline rounded-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="ct-email" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase">Email Address</label>
+                <input id="ct-email" type="email" required placeholder="camille@example.com" class="px-3.5 py-2.5 bg-surface border border-outline rounded-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="ct-topic" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase">Inquiry Topic</label>
+                <select id="ct-topic" class="px-3.5 py-2.5 bg-surface border border-outline rounded-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  <option>Order &amp; Shipping Status</option>
+                  <option>Skincare &amp; Shade Consultation</option>
+                  <option>Returns &amp; Exchanges</option>
+                  <option>Press &amp; Partnerships</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="ct-order" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase">Order Number (Optional)</label>
+                <input id="ct-order" type="text" placeholder="#AUR-2026-8419" class="px-3.5 py-2.5 bg-surface border border-outline rounded-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="ct-msg" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase">Message</label>
+              <textarea id="ct-msg" rows="5" required placeholder="How may we assist you today?" class="px-3.5 py-2.5 bg-surface border border-outline rounded-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+            </div>
+
+            <button type="submit" class="self-start inline-flex items-center justify-center px-8 py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors">
+              <span data-design-text-token="label-lg">Submit Inquiry</span>
+            </button>
+
+            <p id="contact-success" hidden data-design-text-token="body-md" class="font-body text-body-md text-primary pt-1">
+              Thank you. Your inquiry has been received by our concierge team; expect a response within 4 business hours.
+            </p>
+          </form>
+        </div>
+
+        <!-- Direct Concierge Info -->
+        <aside class="lg:col-span-5 flex flex-col gap-6">
+          <div class="bg-surface-container-low border border-outline-variant rounded-sm p-6 flex flex-col gap-5">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface border-b border-outline-variant pb-3">Direct Concierge</h2>
+
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-title-lg text-primary mt-0.5" aria-hidden="true">mail</span>
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase block">Email Support</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">concierge@aureliabeauty.com</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-title-lg text-primary mt-0.5" aria-hidden="true">call</span>
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase block">Telephone</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">+1 (800) 555-0194</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-title-lg text-primary mt-0.5" aria-hidden="true">schedule</span>
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase block">Atelier Hours</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Monday – Saturday · 9:00 AM – 7:00 PM EST</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-title-lg text-primary mt-0.5" aria-hidden="true">location_on</span>
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase block">SoHo Flagship Atelier</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">112 Greene Street, New York, NY 10012</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-section bg-surface-container-low border-t border-outline-variant">
+      <div class="max-w-3xl mx-auto px-page-margin-mobile flex flex-col gap-6">
+        <div class="text-center flex flex-col gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Common Questions</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="divide-y divide-outline-variant border-t border-b border-outline-variant bg-surface px-6 rounded-sm">
+          <details class="py-4 group" open>
+            <summary class="flex items-center justify-between cursor-pointer list-none font-title text-title-md text-on-surface">
+              <span data-design-text-token="title-md">When does complimentary shipping apply?</span>
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">expand_more</span>
+            </summary>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant pt-3">
+              All orders over $95 automatically qualify for complimentary standard shipping in our signature linen gift box.
+            </p>
+          </details>
+
+          <details class="py-4 group">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-title text-title-md text-on-surface">
+              <span data-design-text-token="title-md">What is AURELIA&#39;s return and exchange policy?</span>
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">expand_more</span>
+            </summary>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant pt-3">
+              We offer complimentary 30-day returns and shade exchanges from the date of delivery. Initiate any return directly from your My Account portal.
+            </p>
+          </details>
+
+          <details class="py-4 group">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-title text-title-md text-on-surface">
+              <span data-design-text-token="title-md">Are AURELIA formulas cruelty-free and dermatologist tested?</span>
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">expand_more</span>
+            </summary>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant pt-3">
+              Yes. Every skincare and colour cosmetic formula is 100% cruelty-free, vegan-friendly, and dermatologist-tested for sensitive skin.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-charcoal text-pure-white pt-section pb-10">
+    <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-12 border-b border-outline">
+        <div class="md:col-span-4 flex flex-col gap-3">
+          <span data-design-text-token="headline-md" class="font-display text-headline-md tracking-widest uppercase text-pure-white">AURELIA</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-lavender max-w-xs">
+            The Art of Everyday Beauty. Luxury skincare and colour cosmetics crafted for modern rituals.
+          </p>
+        </div>
+        <div class="md:col-span-2 flex flex-col gap-3">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-champagne-gold uppercase">Shop</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-pure-white">
+            <li><a href="../skincare/Skincare.html" class="hover:text-soft-lavender transition-colors">Skincare</a></li>
+            <li><a href="../makeup/Makeup.html" class="hover:text-soft-lavender transition-colors">Makeup</a></li>
+            <li><a href="../new-arrivals/NewArrivals.html" class="hover:text-soft-lavender transition-colors">New Arrivals</a></li>
+            <li><a href="../bestsellers/Bestsellers.html" class="hover:text-soft-lavender transition-colors">Bestsellers</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-3">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-champagne-gold uppercase">Brand</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-pure-white">
+            <li><a href="../about-us/AboutUs.html" class="hover:text-soft-lavender transition-colors">About Us</a></li>
+            <li><a href="../beauty-journal/BeautyJournal.html" class="hover:text-soft-lavender transition-colors">Beauty Journal</a></li>
+            <li><a href="../my-account/MyAccount.html" class="hover:text-soft-lavender transition-colors">My Account</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-3">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-champagne-gold uppercase">Customer Care</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-pure-white">
+            <li><a href="ContactUs.html" class="hover:text-soft-lavender transition-colors">Contact Us</a></li>
+            <li><a href="#faq" class="hover:text-soft-lavender transition-colors">Shipping &amp; Returns</a></li>
+            <li><a href="ContactUs.html" class="hover:text-soft-lavender transition-colors">Instagram · @aureliabeauty</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-body-sm text-soft-lavender">
+        <p data-design-text-token="body-sm">© 2026 AURELIA Beauty. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="ContactUs.html" class="hover:text-pure-white transition-colors">Privacy Policy</a>
+          <a href="ContactUs.html" class="hover:text-pure-white transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      document.getElementById('contact-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('contact-success').hidden = false;
+        e.target.reset();
+      });
+    })();
+  </script>
+
+
+</body></html>

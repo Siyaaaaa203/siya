@@ -1,0 +1,383 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURELIA — Beauty Journal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7ba94a5dcb0b10d3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-purple': '#6E5188',
+        'soft-lavender': '#C8B5D9',
+        'warm-cream': '#F7F2E9',
+        'pure-white': '#FFFFFF',
+        'champagne-gold': '#C5A46D',
+        'charcoal': '#29252D',
+        'primary': '#6E5188',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F1DBFF',
+        'on-primary-container': '#290D41',
+        'secondary': '#C8B5D9',
+        'on-secondary': '#221631',
+        'tertiary': '#C5A46D',
+        'on-tertiary': '#271900',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F7F2E9',
+        'surface-container': '#EFE8DC',
+        'surface-container-high': '#E6DDD0',
+        'on-surface': '#29252D',
+        'on-surface-variant': '#4A454E',
+        'outline': '#7B757F',
+        'outline-variant': '#E8E0EB',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '48px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-hover': '450ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'image-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Announcement Bar -->
+  <div class="bg-primary text-on-primary px-page-margin-mobile lg:px-page-margin py-2.5 text-center">
+    <p data-design-text-token="body-sm" class="font-body text-body-sm tracking-wide">
+      Complimentary shipping on orders over $95 · Discover the New Silk Radiance Collection
+    </p>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+    <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="../homepage/Homepage.html" class="font-display text-headline-md text-on-surface tracking-widest uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+        <span data-design-text-token="headline-md">AURELIA</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="../homepage/Homepage.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">Home</a>
+        <a href="../skincare/Skincare.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">Skincare</a>
+        <a href="../makeup/Makeup.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">Makeup</a>
+        <a href="../new-arrivals/NewArrivals.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">New Arrivals</a>
+        <a href="../bestsellers/Bestsellers.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">Bestsellers</a>
+        <a href="../about-us/AboutUs.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">About Us</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../skincare/Skincare.html" aria-label="Search products" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+        </a>
+        <a href="../my-account/MyAccount.html" aria-label="My Account" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_outline</span>
+        </a>
+        <a href="../my-account/MyAccount.html#wishlist" aria-label="Wishlist" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite_border</span>
+        </a>
+        <a href="../shopping-bag/ShoppingBag.html" aria-label="Shopping Bag" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+          <span class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+            <span data-design-text-token="label-sm">3</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Featured Editorial Hero -->
+    <section class="bg-surface-container-low border-b border-outline-variant py-section">
+      <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 aspect-[4/3] rounded-sm overflow-hidden bg-surface">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBqrnMclsGsTLkYPJd-hKxLRDPCzunCVQ7GqhtolsQRX9E0QGisVUF0Lbgjo1YNxwoiWo2hbdExidGa43-lUNqcrcGCytpDirMgMY28y0mzq6uLAfA7_dgyrM8Ko55HxalLQmduYGdWYBXlvzLa7PL6WhNFNd52abu3P7ma6Ed6rWWZZBGj9V3TXpSP3WzyezVYCjvFJNmAN4Tv4_dlEnb8_z3lV_ZIBQWJ6pTrWBNxuImNdEH8xHVo" alt="Evening skincare ritual" class="w-full h-full object-cover" data-stitch-original-src="c66257c79b572c8d===../../images/journal_ritual.jpg">
+        </div>
+        <div class="lg:col-span-6 flex flex-col gap-4">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">The Beauty Journal · Featured Essay</span>
+          <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-on-surface">
+            The Architecture of the Evening Glow
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">
+            Why layering botanical peptides beneath a breathable ceramide cream transforms overnight barrier recovery—and how to prepare your skin for effortless morning makeup.
+          </p>
+          <div class="flex items-center gap-4 text-on-surface-variant font-label text-label-sm uppercase">
+            <span data-design-text-token="label-sm">By Élodie Vance</span>
+            <span aria-hidden="true">·</span>
+            <span data-design-text-token="label-sm">6 Min Read</span>
+          </div>
+          <div class="pt-2">
+            <button type="button" data-article="evening-glow" class="read-essay-btn inline-flex items-center justify-center px-6 py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors">
+              <span data-design-text-token="label-lg">Read Essay</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Filters & Articles Grid -->
+    <section class="py-section">
+      <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-outline-variant pb-5">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Latest Stories</h2>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="journal-filter px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm uppercase">All Essays</button>
+            <button type="button" data-filter="skincare" class="journal-filter px-4 py-2 rounded-full bg-surface-container-low text-on-surface hover:text-primary font-label text-label-sm uppercase">Skincare Routines</button>
+            <button type="button" data-filter="makeup" class="journal-filter px-4 py-2 rounded-full bg-surface-container-low text-on-surface hover:text-primary font-label text-label-sm uppercase">Makeup Tutorials</button>
+            <button type="button" data-filter="ingredients" class="journal-filter px-4 py-2 rounded-full bg-surface-container-low text-on-surface hover:text-primary font-label text-label-sm uppercase">Ingredient Education</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <article class="journal-card border border-outline-variant rounded-sm overflow-hidden flex flex-col" data-category="skincare">
+            <div class="aspect-[4/3] bg-surface-container-low overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9k_nhQY-krhLT8RLc386ZyJ-DoRMn5QnP6jpieYRX9h6da5TLoKBVwfnIT2Wac0hTZ-b_L5pZp0CJspIupzHEAje8Aa3n9cCgZTZo77YUKZgGqNA-9xOggNdI_XX3ZgeGllb6uWjvMI1_VXygkGm6vFJL3RlUC3nRvpdWr8xAxAnmttdGBhVspW2KBexVoJPu0BCPp30x6FtBPPmNgdwMfkiRkjcPo8W3qYEPfbRJMMdxlDkNww" alt="Morning skin prep ritual" class="w-full h-full object-cover" data-stitch-original-src="82e5cae55f227ade===../../images/cat_skincare.jpg">
+            </div>
+            <div class="p-6 flex flex-col flex-1 justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Skincare Routines · 4 Min Read</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Three-Step Morning Hydration</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  A minimalist sequence designed to plump, soothe, and create a velvet canvas before sunscreen.
+                </p>
+              </div>
+              <button type="button" data-article="morning-hydration" class="read-essay-btn self-start font-label text-label-lg text-primary uppercase hover:underline">Read Story</button>
+            </div>
+          </article>
+
+          <article class="journal-card border border-outline-variant rounded-sm overflow-hidden flex flex-col" data-category="makeup">
+            <div class="aspect-[4/3] bg-surface-container-low overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBRyYX9ixrSf0gePQTq210riWoW2RGqsvtUc6xdN8p-d_O08wq6Vetv1ObFMd8QNs3QD4siGcvu-YiPpf98nL-FgR0UFXK6BAr2wbnOv1HIKi0tuKn-O_7oL0MQsnRuhMWsYlxusm3eCW8lKaHnyLFRLU3WyZUyeC8qCCAWrCvrcqNEQ2v5LwfpG0iB8c0x-8gjjjEaLw7b8zptUofK7mnwIZWR37FV07tm0YpB3-429DNttg" alt="Editorial rosewood lip and cheek look" class="w-full h-full object-cover" data-stitch-original-src="13bbb4971af9cbe0===../../images/cat_makeup.jpg">
+            </div>
+            <div class="p-6 flex flex-col flex-1 justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Makeup Tutorials · 5 Min Read</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Monochrome Rosewood: Lip &amp; Cheek</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Our lead artist shares how to diffuse Satin Lipstick across the cheekbones for an effortless Parisian flush.
+                </p>
+              </div>
+              <button type="button" data-article="monochrome-rosewood" class="read-essay-btn self-start font-label text-label-lg text-primary uppercase hover:underline">Read Story</button>
+            </div>
+          </article>
+
+          <article class="journal-card border border-outline-variant rounded-sm overflow-hidden flex flex-col" data-category="ingredients">
+            <div class="aspect-[4/3] bg-surface-container-low overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAgZRMsQhQJQH68pa5ep1Gz-3qwdh68ylED-dZwoa6uc8oFIDIdnKBZoueU8Q8cw8MZMlQZWkxd4SpvP7vyhQ4VKrO8mkOSyrrkYc28ok7s4pfMAF-Cxd25QgZ45o8N7nMI6KhL3cqa95jHU8rFk4YQ8Vqs56b5RXVo5Qw9J2GSJaYIR96y3Ks4h_a4pzvTLZamvMNzYMJu4_CyOC_ySqkNRIo92v2q_WVx0dS9gBCo3kH0Zrr3Yv3S" alt="AURELIA botanical formulation atelier" class="w-full h-full object-cover" data-stitch-original-src="2bd2fe8c7820eb5e===../../images/brand_atelier.jpg">
+            </div>
+            <div class="p-6 flex flex-col flex-1 justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Ingredient Education · 7 Min Read</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Inside Bio-Fermented Iris &amp; Niacinamide</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Exploring the cold-pressed botanicals and clinical actives that power the Lumière Cellular collection.
+                </p>
+              </div>
+              <button type="button" data-article="botanical-iris" class="read-essay-btn self-start font-label text-label-lg text-primary uppercase hover:underline">Read Story</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Essay Reader Modal -->
+  <div id="essay-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/60">
+    <div role="dialog" aria-modal="true" aria-labelledby="essay-title" class="bg-surface border border-outline-variant rounded-sm max-w-2xl w-full p-6 sm:p-8 flex flex-col gap-4 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+        <span id="essay-kicker" data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase"></span>
+        <button id="essay-close" type="button" aria-label="Close essay" class="text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <h3 id="essay-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface"></h3>
+      <p id="essay-body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant leading-relaxed"></p>
+      <div class="pt-4 border-t border-outline-variant flex items-center justify-between">
+        <a href="../skincare/Skincare.html" class="inline-flex items-center justify-center px-5 py-2.5 rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase hover:bg-on-primary-container transition-colors">
+          <span data-design-text-token="label-lg">Shop Featured Ritual</span>
+        </a>
+        <button id="essay-close-btn" type="button" class="font-label text-label-sm text-on-surface-variant hover:text-primary uppercase">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-charcoal text-pure-white pt-section pb-10">
+    <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-12 border-b border-outline">
+        <div class="md:col-span-4 flex flex-col gap-3">
+          <span data-design-text-token="headline-md" class="font-display text-headline-md tracking-widest uppercase text-pure-white">AURELIA</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-lavender max-w-xs">
+            The Art of Everyday Beauty. Luxury skincare and colour cosmetics crafted for modern rituals.
+          </p>
+        </div>
+        <div class="md:col-span-2 flex flex-col gap-3">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-champagne-gold uppercase">Shop</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-pure-white">
+            <li><a href="../skincare/Skincare.html" class="hover:text-soft-lavender transition-colors">Skincare</a></li>
+            <li><a href="../makeup/Makeup.html" class="hover:text-soft-lavender transition-colors">Makeup</a></li>
+            <li><a href="../new-arrivals/NewArrivals.html" class="hover:text-soft-lavender transition-colors">New Arrivals</a></li>
+            <li><a href="../bestsellers/Bestsellers.html" class="hover:text-soft-lavender transition-colors">Bestsellers</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-3">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-champagne-gold uppercase">Brand</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-pure-white">
+            <li><a href="../about-us/AboutUs.html" class="hover:text-soft-lavender transition-colors">About Us</a></li>
+            <li><a href="BeautyJournal.html" class="hover:text-soft-lavender transition-colors">Beauty Journal</a></li>
+            <li><a href="../my-account/MyAccount.html" class="hover:text-soft-lavender transition-colors">My Account</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-3">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-champagne-gold uppercase">Customer Care</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-pure-white">
+            <li><a href="../contact-us/ContactUs.html" class="hover:text-soft-lavender transition-colors">Contact Us</a></li>
+            <li><a href="../contact-us/ContactUs.html#faq" class="hover:text-soft-lavender transition-colors">Shipping &amp; Returns</a></li>
+            <li><a href="../contact-us/ContactUs.html" class="hover:text-soft-lavender transition-colors">Instagram · @aureliabeauty</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-body-sm text-soft-lavender">
+        <p data-design-text-token="body-sm">© 2026 AURELIA Beauty. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="../contact-us/ContactUs.html" class="hover:text-pure-white transition-colors">Privacy Policy</a>
+          <a href="../contact-us/ContactUs.html" class="hover:text-pure-white transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var essays = {
+        'evening-glow': {
+          kicker: 'Featured Essay · 6 Min Read',
+          title: 'The Architecture of the Evening Glow',
+          body: 'Skin repair peaks between 10 PM and 2 AM. Begin with our Velvet Botanical Cleanser to dissolve daily SPF without stripping lipid barriers, press three drops of Lumière Cellular Renewal Serum into damp skin, and seal with Crème de Nuit. By morning, redness is visibly calmed and makeup glides on effortlessly.'
+        },
+        'morning-hydration': {
+          kicker: 'Skincare Routines · 4 Min Read',
+          title: 'Three-Step Morning Hydration',
+          body: 'A restorative morning routine requires restraint, not excess. Cleanse gently with tepid water, apply a hyaluronic-rich serum while skin is still dewy, and lock in moisture before your daily mineral UV veil.'
+        },
+        'monochrome-rosewood': {
+          kicker: 'Makeup Tutorials · 5 Min Read',
+          title: 'Monochrome Rosewood: Lip & Cheek',
+          body: 'Warm a small amount of Velours Satin Lipstick in 04 Rosewood Atelier on the back of your hand, tap onto the apples of the cheeks with your ring finger, and finish with a swipe of Nectar Radiance Lip Gloss for cohesive luminosity.'
+        },
+        'botanical-iris': {
+          kicker: 'Ingredient Education · 7 Min Read',
+          title: 'Inside Bio-Fermented Iris & Niacinamide',
+          body: 'Cold-fermented Florentine iris root delivers concentrated isoflavones that support skin elasticity. Paired with 5% clinical niacinamide, our signature complex refines texture while preserving natural radiance.'
+        }
+      };
+
+      document.querySelectorAll('.journal-filter').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.journal-filter').forEach(function (b) {
+            b.className = 'journal-filter px-4 py-2 rounded-full bg-surface-container-low text-on-surface hover:text-primary font-label text-label-sm uppercase';
+          });
+          btn.className = 'journal-filter px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm uppercase';
+
+          document.querySelectorAll('.journal-card').forEach(function (card) {
+            card.hidden = filter !== 'all' && card.getAttribute('data-category') !== filter;
+          });
+        });
+      });
+
+      var modal = document.getElementById('essay-modal');
+      document.querySelectorAll('.read-essay-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var data = essays[btn.getAttribute('data-article')];
+          if (!data) return;
+          document.getElementById('essay-kicker').textContent = data.kicker;
+          document.getElementById('essay-title').textContent = data.title;
+          document.getElementById('essay-body').textContent = data.body;
+          modal.hidden = false;
+        });
+      });
+
+      document.getElementById('essay-close').addEventListener('click', function () { modal.hidden = true; });
+      document.getElementById('essay-close-btn').addEventListener('click', function () { modal.hidden = true; });
+    })();
+  </script>
+
+
+</body></html>

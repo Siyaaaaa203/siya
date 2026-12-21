@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURELIA — Makeup</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7ba94a5dcb0b10d3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-purple': '#6E5188',
+        'soft-lavender': '#C8B5D9',
+        'warm-cream': '#F7F2E9',
+        'pure-white': '#FFFFFF',
+        'champagne-gold': '#C5A46D',
+        'charcoal': '#29252D',
+        'primary': '#6E5188',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F1DBFF',
+        'on-primary-container': '#290D41',
+        'secondary': '#C8B5D9',
+        'on-secondary': '#221631',
+        'tertiary': '#C5A46D',
+        'on-tertiary': '#271900',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F7F2E9',
+        'surface-container': '#EFE8DC',
+        'surface-container-high': '#E6DDD0',
+        'on-surface': '#29252D',
+        'on-surface-variant': '#4A454E',
+        'outline': '#7B757F',
+        'outline-variant': '#E8E0EB',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '48px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-hover': '450ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'image-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Announcement Bar -->
+  <div class="bg-primary text-on-primary px-page-margin-mobile lg:px-page-margin py-2.5 text-center">
+    <p data-design-text-token="body-sm" class="font-body text-body-sm tracking-wide">
+      Complimentary shipping on orders over $95 · Discover the New Silk Radiance Collection
+    </p>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+    <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="#top" class="font-display text-headline-md text-on-surface tracking-widest uppercase">
+        <span data-design-text-token="headline-md">AURELIA</span>
+      </a>
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="#home" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary uppercase">Home</a>
+        <a href="#skincare" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary uppercase">Skincare</a>
+        <a href="#top" data-design-text-token="label-lg" class="font-label text-label-lg text-primary border-b border-primary pb-0.5 uppercase">Makeup</a>
+        <a href="#new-arrivals" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary uppercase">New Arrivals</a>
+        <a href="#bestsellers" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary uppercase">Bestsellers</a>
+        <a href="#about" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary uppercase">About Us</a>
+      </nav>
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" aria-label="Search products" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary"><span class="material-symbols-outlined text-title-lg">search</span></button>
+        <button type="button" aria-label="My Account" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary"><span class="material-symbols-outlined text-title-lg">person_outline</span></button>
+        <button type="button" aria-label="Wishlist" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary"><span class="material-symbols-outlined text-title-lg">favorite_border</span></button>
+        <button type="button" aria-label="Shopping Bag" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary">
+          <span class="material-symbols-outlined text-title-lg">shopping_bag</span>
+          <span class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums"><span id="makeup-bag-count">2</span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <!-- Category Header -->
+    <section class="bg-surface-container-low border-b border-outline-variant py-12 lg:py-16">
+      <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-3">
+          <span class="font-label text-label-md text-primary uppercase">AURELIA COLOUR</span>
+          <h1 class="font-display text-display-md-mobile lg:text-display-md text-on-surface">The Makeup Collection</h1>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose">
+            Weightless mineral pigments and serum-infused colour designed to enhance natural radiance in matte, satin, dewy, and glossy finishes.
+          </p>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="aspect-[16/9] rounded-sm overflow-hidden border border-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBRyYX9ixrSf0gePQTq210riWoW2RGqsvtUc6xdN8p-d_O08wq6Vetv1ObFMd8QNs3QD4siGcvu-YiPpf98nL-FgR0UFXK6BAr2wbnOv1HIKi0tuKn-O_7oL0MQsnRuhMWsYlxusm3eCW8lKaHnyLFRLU3WyZUyeC8qCCAWrCvrcqNEQ2v5LwfpG0iB8c0x-8gjjjEaLw7b8zptUofK7mnwIZWR37FV07tm0YpB3-429DNttg" alt="AURELIA COLOUR makeup collection" class="w-full h-full object-cover" data-stitch-original-src="13bbb4971af9cbe0===../../images/cat_makeup.jpg">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Finish & Type Filter Bar -->
+    <section class="py-8 border-b border-outline-variant bg-surface">
+      <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-finish="all" class="finish-btn px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm uppercase">All Finishes</button>
+          <button type="button" data-finish="Matte" class="finish-btn px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm uppercase hover:border-primary">Matte</button>
+          <button type="button" data-finish="Satin" class="finish-btn px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm uppercase hover:border-primary">Satin</button>
+          <button type="button" data-finish="Dewy" class="finish-btn px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm uppercase hover:border-primary">Dewy</button>
+          <button type="button" data-finish="Glossy" class="finish-btn px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm uppercase hover:border-primary">Glossy</button>
+        </div>
+        <span class="font-body text-body-sm text-on-surface-variant">Showing 6 Signature Essentials</span>
+      </div>
+    </section>
+
+    <!-- Makeup Product Grid with Swatches -->
+    <section class="py-section bg-surface">
+      <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- The Signature Lip -->
+        <article data-finish-tag="Matte Satin" class="makeup-card bg-surface border border-outline-variant rounded-sm p-4 flex flex-col gap-4 h-full">
+          <div class="aspect-[3/4] bg-surface-container-low rounded-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcD8y7GSBI5jACSItmWjdj54BRjVUgOEFCeRZhkyfugdrHmO1kwsXmex4PD20rBaijXXjeINoDiANnqDBtrnuRApDH70bFtypdOUVgWHwNkhBSzsIJF-7u5rGVuAyfWepaps869oKnQUwRT4L46HugWAT1NHjnMt4S7S_7NnsXA5nn5vyTYxCyTpACttcWei4XAYSg79btTisVwub-V_iDfdfxxVIaFxkoivnDT-PW0YH3oeW6ei99" alt="The Signature Lip" class="w-full h-full object-cover" data-stitch-original-src="1636fd180e121570===../../images/prod_lipstick.jpg">
+          </div>
+          <header class="flex flex-col gap-1 flex-1">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Lipstick · Satin Matte</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">4.8 (216)</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface">The Signature Lip</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Velvet-matte pigment with camellia oil</p>
+            <div class="flex items-center gap-2 pt-2">
+              <span class="w-5 h-5 rounded-full bg-primary ring-1 ring-offset-2 ring-primary" title="Velvet Plum"></span>
+              <span class="w-5 h-5 rounded-full bg-secondary" title="Soft Mauve"></span>
+              <span class="w-5 h-5 rounded-full bg-tertiary" title="Champagne Rose"></span>
+              <span class="font-body text-body-sm text-on-surface-variant ml-1">Velvet Plum</span>
+            </div>
+          </header>
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-on-surface tabular-nums">$42.00</span>
+            <span class="font-label text-label-sm text-primary uppercase">Quick View</span>
+          </div>
+          <button type="button" data-add-makeup class="w-full py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors">Add to Bag</button>
+        </article>
+
+        <!-- The Flush Blush -->
+        <article data-finish-tag="Satin" class="makeup-card bg-surface border border-outline-variant rounded-sm p-4 flex flex-col gap-4 h-full">
+          <div class="aspect-[3/4] bg-surface-container-low rounded-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5do3SKDmy92StGSZDCctwTJRsVeOdzQM80BMoDZG7ySewqHF6JEsPnWcyifFd4DHFYDfk_6CUCkOpl5eT9w8uXUIJb6RFiYIxlRNQJm_CNg3w7bk9z7SVsp32MBWuxgLXfEdkBhCjb-FyX6MT2-QxDPEpKHlLveG9GvA93xuCRyz-Avztv9M2S6UUkoKjYQ5ZIagNepYh8bw_CkhIbaQe5hIDD_wdQXZpRqdhwPpJ7cAeXHw" alt="The Flush Blush" class="w-full h-full object-cover" data-stitch-original-src="34a3c181f95ee102===../../images/prod_blush.jpg">
+          </div>
+          <header class="flex flex-col gap-1 flex-1">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Blush · Satin</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">4.7 (98)</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface">The Flush Blush</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Finely milled silk powder blush</p>
+            <div class="flex items-center gap-2 pt-2">
+              <span class="w-5 h-5 rounded-full bg-secondary ring-1 ring-offset-2 ring-primary" title="Petal Mauve"></span>
+              <span class="w-5 h-5 rounded-full bg-tertiary" title="Warm Apricot"></span>
+              <span class="font-body text-body-sm text-on-surface-variant ml-1">Petal Mauve</span>
+            </div>
+          </header>
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-on-surface tabular-nums">$44.00</span>
+            <span class="font-label text-label-sm text-primary uppercase">Quick View</span>
+          </div>
+          <button type="button" data-add-makeup class="w-full py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors">Add to Bag</button>
+        </article>
+
+        <!-- The Eye Edit -->
+        <article data-finish-tag="Matte Satin" class="makeup-card bg-surface border border-outline-variant rounded-sm p-4 flex flex-col gap-4 h-full">
+          <div class="aspect-[3/4] bg-surface-container-low rounded-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkKpY6lgkxnpfUy5ECWF1uiD1GigVALjmDbmAYtUSiLtOPtHBXxeovnWCaBFZOewgdjfovqI_kr7ZRwj2blOHjEks1brMnE1T5UCvYFLNoF_SaOV967k2y3kn0op5uqXiD9RD_j50JqFciwp6aYaY-SKvlsghSz9X_kunSLVSzu86mKvvLxTjMcJCJ_7FBEg6VGncLk4nD_EFq1OvZ3yGgKo4k-ivxqXPzypxijbt4vfnuQE9n" alt="The Eye Edit" class="w-full h-full object-cover" data-stitch-original-src="2431edcda34f8cce===../../images/prod_palette.jpg">
+          </div>
+          <header class="flex flex-col gap-1 flex-1">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Eyeshadow · Matte &amp; Satin</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">4.9 (132)</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface">The Eye Edit</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Four-shade cashmere eye palette</p>
+            <div class="flex items-center gap-2 pt-2">
+              <span class="w-5 h-5 rounded-full bg-primary" title="Plum"></span>
+              <span class="w-5 h-5 rounded-full bg-tertiary" title="Champagne"></span>
+              <span class="w-5 h-5 rounded-full bg-secondary" title="Lavender"></span>
+              <span class="font-body text-body-sm text-on-surface-variant ml-1">Evening Plum</span>
+            </div>
+          </header>
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-on-surface tabular-nums">$62.00</span>
+            <span class="font-label text-label-sm text-primary uppercase">Quick View</span>
+          </div>
+          <button type="button" data-add-makeup class="w-full py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors">Add to Bag</button>
+        </article>
+
+        <!-- The Glass Gloss -->
+        <article data-finish-tag="Glossy" class="makeup-card bg-surface border border-outline-variant rounded-sm p-4 flex flex-col gap-4 h-full">
+          <div class="aspect-[3/4] bg-surface-container-low rounded-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzWbNDCbdVRFUt0NrkFgSgS1v8NzO4qocIVyeJBiiaX1dyayUMQVjsmrggkKBYnAGZgQUqbKvsts2qcbp-F_br7JsXVc2nG-yQZ7aokHyNKrC8vpSX_OUm7thXgJDU7fSI3_5J0OkiezP5v9Gy7HtqTrdSxhH1hwpag4FHH1n1CyuXnXC3Nzrz7SfSMlQSJpzpKAvDyaxm9vFeBG7kOkXyodA1SFnFAopupf1U0bX9mph5Cw" alt="The Glass Gloss" class="w-full h-full object-cover" data-stitch-original-src="fc81a0cc739bdb4e===../../images/prod_gloss.jpg">
+          </div>
+          <header class="flex flex-col gap-1 flex-1">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Lip Gloss · Glossy</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">4.8 (84)</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface">The Glass Gloss</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">High-shine peptide lip gloss</p>
+          </header>
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-on-surface tabular-nums">$34.00</span>
+            <span class="font-label text-label-sm text-primary uppercase">Quick View</span>
+          </div>
+          <button type="button" data-add-makeup class="w-full py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors">Add to Bag</button>
+        </article>
+
+        <!-- The Perfect Base -->
+        <article data-finish-tag="Dewy Satin" class="makeup-card bg-surface border border-outline-variant rounded-sm p-4 flex flex-col gap-4 h-full">
+          <div class="aspect-[3/4] bg-surface-container-low rounded-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5AuXk5dfxQtu6DQgWzmYp4ZLzUwKKrSvdOgDSx1mgLZ1ZFh1wwZ14mRXJFnop0FulCzqVhWPrAOayIMpVKGCEsWY-UTQxRo3hOLcUjIdVyd-u20kD79bk5n1P7EbOS0XfiHpcCkSBmGW4nM1gXm6zwNvZ-YSKDiaMfp7lG1WmRMHI1oiiVJ4P63Q7xXbhOuriTq2x2wBeUm3OfrmUvbcAnvRx_OTeKkJ43Kc4JZzHbyBNCEU" alt="The Perfect Base" class="w-full h-full object-cover" data-stitch-original-src="eb14dbe0e3c32bb6===../../images/prod_serum.jpg">
+          </div>
+          <header class="flex flex-col gap-1 flex-1">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Foundation · Dewy</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">4.9 (167)</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface">The Perfect Base</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Serum-infused luminous foundation · 18 shades</p>
+          </header>
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-on-surface tabular-nums">$58.00</span>
+            <span class="font-label text-label-sm text-primary uppercase">Quick View</span>
+          </div>
+          <button type="button" data-add-makeup class="w-full py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors">Add to Bag</button>
+        </article>
+
+        <!-- The Radiant Touch -->
+        <article data-finish-tag="Dewy" class="makeup-card bg-surface border border-outline-variant rounded-sm p-4 flex flex-col gap-4 h-full">
+          <div class="aspect-[3/4] bg-surface-container-low rounded-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5do3SKDmy92StGSZDCctwTJRsVeOdzQM80BMoDZG7ySewqHF6JEsPnWcyifFd4DHFYDfk_6CUCkOpl5eT9w8uXUIJb6RFiYIxlRNQJm_CNg3w7bk9z7SVsp32MBWuxgLXfEdkBhCjb-FyX6MT2-QxDPEpKHlLveG9GvA93xuCRyz-Avztv9M2S6UUkoKjYQ5ZIagNepYh8bw_CkhIbaQe5hIDD_wdQXZpRqdhwPpJ7cAeXHw" alt="The Radiant Touch" class="w-full h-full object-cover" data-stitch-original-src="34a3c181f95ee102===../../images/prod_blush.jpg">
+          </div>
+          <header class="flex flex-col gap-1 flex-1">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Highlighter · Dewy</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">4.8 (73)</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface">The Radiant Touch</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Champagne pearl skin illuminator</p>
+          </header>
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-on-surface tabular-nums">$46.00</span>
+            <span class="font-label text-label-sm text-primary uppercase">Quick View</span>
+          </div>
+          <button type="button" data-add-makeup class="w-full py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors">Add to Bag</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-charcoal text-pure-white pt-section pb-10">
+    <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-12 border-b border-outline">
+        <div class="md:col-span-4 flex flex-col gap-3">
+          <span class="font-display text-headline-md tracking-widest uppercase text-pure-white">AURELIA</span>
+          <p class="font-body text-body-sm text-soft-lavender max-w-xs">The Art of Everyday Beauty. Luxury skincare and colour cosmetics crafted for modern rituals.</p>
+        </div>
+        <div class="md:col-span-2 flex flex-col gap-3">
+          <h3 class="font-label text-label-md text-champagne-gold uppercase">Shop</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-pure-white">
+            <li><a href="#skincare" class="hover:text-soft-lavender">Skincare</a></li>
+            <li><a href="#top" class="hover:text-soft-lavender">Makeup</a></li>
+            <li><a href="#new-arrivals" class="hover:text-soft-lavender">New Arrivals</a></li>
+            <li><a href="#bestsellers" class="hover:text-soft-lavender">Bestsellers</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-3">
+          <h3 class="font-label text-label-md text-champagne-gold uppercase">Brand</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-pure-white">
+            <li><a href="#about" class="hover:text-soft-lavender">About Us</a></li>
+            <li><a href="#journal" class="hover:text-soft-lavender">Beauty Journal</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-3">
+          <h3 class="font-label text-label-md text-champagne-gold uppercase">Customer Care</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-pure-white">
+            <li><a href="#contact" class="hover:text-soft-lavender">Contact Us</a></li>
+            <li><a href="#top" class="hover:text-soft-lavender">Instagram · @aureliabeauty</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-body-sm text-soft-lavender">
+        <p>© 2026 AURELIA Beauty. All rights reserved.</p>
+        <div class="flex items-center gap-6"><span>Privacy Policy</span><span>Terms of Service</span></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var count = 2;
+      var badge = document.getElementById('makeup-bag-count');
+      document.querySelectorAll('[data-add-makeup]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          count += 1;
+          badge.textContent = String(count);
+        });
+      });
+
+      document.querySelectorAll('.finish-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var f = btn.getAttribute('data-finish');
+          document.querySelectorAll('.finish-btn').forEach(function (b) {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('border', 'border-outline-variant', 'bg-surface-container-low', 'text-on-surface');
+          });
+          btn.classList.add('bg-primary', 'text-on-primary');
+          btn.classList.remove('border', 'border-outline-variant', 'bg-surface-container-low', 'text-on-surface');
+          document.querySelectorAll('.makeup-card').forEach(function (card) {
+            card.hidden = f !== 'all' && card.getAttribute('data-finish-tag').indexOf(f) === -1;
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

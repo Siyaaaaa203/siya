@@ -1,0 +1,433 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURELIA — Skincare</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7ba94a5dcb0b10d3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-purple': '#6E5188',
+        'soft-lavender': '#C8B5D9',
+        'warm-cream': '#F7F2E9',
+        'pure-white': '#FFFFFF',
+        'champagne-gold': '#C5A46D',
+        'charcoal': '#29252D',
+        'primary': '#6E5188',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F1DBFF',
+        'on-primary-container': '#290D41',
+        'secondary': '#C8B5D9',
+        'on-secondary': '#221631',
+        'tertiary': '#C5A46D',
+        'on-tertiary': '#271900',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F7F2E9',
+        'surface-container': '#EFE8DC',
+        'surface-container-high': '#E6DDD0',
+        'on-surface': '#29252D',
+        'on-surface-variant': '#4A454E',
+        'outline': '#7B757F',
+        'outline-variant': '#E8E0EB',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '48px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-hover': '450ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'image-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Announcement Bar -->
+  <div class="bg-primary text-on-primary px-page-margin-mobile lg:px-page-margin py-2.5 text-center">
+    <p data-design-text-token="body-sm" class="font-body text-body-sm tracking-wide">
+      Complimentary shipping on orders over $95 · Discover the New Silk Radiance Collection
+    </p>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+    <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="#top" class="font-display text-headline-md text-on-surface tracking-widest uppercase">
+        <span data-design-text-token="headline-md">AURELIA</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="#home" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors uppercase">Home</a>
+        <a href="#top" data-design-text-token="label-lg" class="font-label text-label-lg text-primary border-b border-primary pb-0.5 uppercase">Skincare</a>
+        <a href="#makeup" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors uppercase">Makeup</a>
+        <a href="#new-arrivals" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors uppercase">New Arrivals</a>
+        <a href="#bestsellers" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors uppercase">Bestsellers</a>
+        <a href="#about" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors uppercase">About Us</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" aria-label="Search products" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+        </button>
+        <button type="button" aria-label="My Account" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_outline</span>
+        </button>
+        <button type="button" aria-label="Wishlist" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite_border</span>
+        </button>
+        <button type="button" aria-label="Shopping Bag" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+          <span class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+            <span id="skin-bag-count" data-design-text-token="label-sm">2</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <!-- Category Header -->
+    <section class="bg-surface-container-low border-b border-outline-variant py-12 lg:py-16">
+      <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-3">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">AURELIA SKIN</span>
+          <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-on-surface">Skincare Rituals</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose">
+            Gentle, clinical-grade botanical formulations crafted to cleanse, hydrate, and protect every skin type.
+          </p>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="aspect-[16/9] rounded-sm overflow-hidden border border-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9k_nhQY-krhLT8RLc386ZyJ-DoRMn5QnP6jpieYRX9h6da5TLoKBVwfnIT2Wac0hTZ-b_L5pZp0CJspIupzHEAje8Aa3n9cCgZTZo77YUKZgGqNA-9xOggNdI_XX3ZgeGllb6uWjvMI1_VXygkGm6vFJL3RlUC3nRvpdWr8xAxAnmttdGBhVspW2KBexVoJPu0BCPp30x6FtBPPmNgdwMfkiRkjcPo8W3qYEPfbRJMMdxlDkNww" alt="AURELIA SKIN collection" class="w-full h-full object-cover" data-stitch-original-src="82e5cae55f227ade===../../images/cat_skincare.jpg">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter & Sort Bar -->
+    <section class="py-8 border-b border-outline-variant bg-surface">
+      <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-skin-filter="all" class="skin-filter-btn px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm uppercase">All (8)</button>
+          <button type="button" data-skin-filter="Dry skin" class="skin-filter-btn px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm uppercase hover:border-primary">Dry Skin</button>
+          <button type="button" data-skin-filter="Oily skin" class="skin-filter-btn px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm uppercase hover:border-primary">Oily Skin</button>
+          <button type="button" data-skin-filter="Combination skin" class="skin-filter-btn px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm uppercase hover:border-primary">Combination</button>
+          <button type="button" data-skin-filter="Sensitive skin" class="skin-filter-btn px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm uppercase hover:border-primary">Sensitive</button>
+          <button type="button" data-skin-filter="Dullness" class="skin-filter-btn px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm uppercase hover:border-primary">Dullness</button>
+          <button type="button" data-skin-filter="Fine lines" class="skin-filter-btn px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low text-on-surface font-label text-label-sm uppercase hover:border-primary">Fine Lines</button>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <label for="skin-sort" class="font-label text-label-sm text-on-surface-variant uppercase">Sort by</label>
+          <select id="skin-sort" class="bg-surface border border-outline rounded-sm px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="popular">Popularity</option>
+            <option value="newest">Newest Arrivals</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 Skincare Products Grid -->
+    <section class="py-section bg-surface">
+      <div id="skin-grid" class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+        <!-- 1. The Purifying Cleanser -->
+        <article data-tags="Sensitive skin,Combination skin,Oily skin" class="skin-card bg-surface border border-outline-variant rounded-sm p-4 flex flex-col gap-4 h-full hover:border-secondary transition-colors">
+          <div class="aspect-[3/4] bg-surface-container-low rounded-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCeFqv7x9gIwEaEt4XbJAn_zHyeZRiV4CiEwMvy8KqTuDQ1UV0xbfEB1gARB4RYpVeTPlGk3t3zodU58AV_8RBQLKlGva0MHhPx8adnAiYfPKF3lYqfJxT3aPjlH8KWut354y7WWYghVoBqxhvn0ixWTEEyhfWTlYOBnvCB11nImkxumoku_lEiaYQRjyg-0tnJgZNfL9fxIULkpePN6AIds-wed9eSRLhjlwlVqQwjKnfueu87iqUe" alt="The Purifying Cleanser" class="w-full h-full object-cover" data-stitch-original-src="7ab7714c271b9f7f===../../images/prod_cleanser.jpg">
+          </div>
+          <header class="flex flex-col gap-1 flex-1">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Facial Cleanser</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">4.9 (204)</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface">The Purifying Cleanser</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Daily cleansing &amp; impurity removal</p>
+          </header>
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-on-surface tabular-nums">$46.00</span>
+            <span class="font-label text-label-sm text-primary uppercase">Quick View</span>
+          </div>
+          <button type="button" data-add-skin class="w-full py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors">Add to Bag</button>
+        </article>
+
+        <!-- 2. The Cloud Cream -->
+        <article data-tags="Dry skin,Sensitive skin" class="skin-card bg-surface border border-outline-variant rounded-sm p-4 flex flex-col gap-4 h-full hover:border-secondary transition-colors">
+          <div class="aspect-[3/4] bg-surface-container-low rounded-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBO7cN4DZmaw2sshHXwP8-bL2dkLKl9KWZea7CHhc2np9dS1o8yuJaQIHJfcyxtY8oZf6Ofl2Fuh7HsSRNff5ZcISToFJ08rZb7Hf7r4nmmmqJQUaiH7lm_GxPuI86n1bSCOzKkZMUBJWOb-IthQzMaMyviHDvtjqyhUVy9JgI4-TnRlC4dXVWnD0nXCaoeq-FTCVWjDAFaNbNJV3Oo4P36RVgMsGBjUHIB-F1ELsCOaKikSw4" alt="The Cloud Cream" class="w-full h-full object-cover" data-stitch-original-src="6fdbd94d539adf9d===../../images/prod_cream.jpg">
+          </div>
+          <header class="flex flex-col gap-1 flex-1">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Face Moisturiser</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">4.9 (149)</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface">The Cloud Cream</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Ceramide hydration &amp; nourishment</p>
+          </header>
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-on-surface tabular-nums">$64.00</span>
+            <span class="font-label text-label-sm text-primary uppercase">Quick View</span>
+          </div>
+          <button type="button" data-add-skin class="w-full py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors">Add to Bag</button>
+        </article>
+
+        <!-- 3. The Radiance Serum -->
+        <article data-tags="Dullness,Fine lines,Combination skin" class="skin-card bg-surface border border-outline-variant rounded-sm p-4 flex flex-col gap-4 h-full hover:border-secondary transition-colors">
+          <div class="aspect-[3/4] bg-surface-container-low rounded-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5AuXk5dfxQtu6DQgWzmYp4ZLzUwKKrSvdOgDSx1mgLZ1ZFh1wwZ14mRXJFnop0FulCzqVhWPrAOayIMpVKGCEsWY-UTQxRo3hOLcUjIdVyd-u20kD79bk5n1P7EbOS0XfiHpcCkSBmGW4nM1gXm6zwNvZ-YSKDiaMfp7lG1WmRMHI1oiiVJ4P63Q7xXbhOuriTq2x2wBeUm3OfrmUvbcAnvRx_OTeKkJ43Kc4JZzHbyBNCEU" alt="The Radiance Serum" class="w-full h-full object-cover" data-stitch-original-src="eb14dbe0e3c32bb6===../../images/prod_serum.jpg">
+          </div>
+          <header class="flex flex-col gap-1 flex-1">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Face Serum</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">4.9 (184)</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface">The Radiance Serum</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Targeted brightening treatment</p>
+          </header>
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-on-surface tabular-nums">$78.00</span>
+            <span class="font-label text-label-sm text-primary uppercase">Quick View</span>
+          </div>
+          <button type="button" data-add-skin class="w-full py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors">Add to Bag</button>
+        </article>
+
+        <!-- 4. The Sun Veil -->
+        <article data-tags="Sensitive skin,Oily skin,Combination skin" class="skin-card bg-surface border border-outline-variant rounded-sm p-4 flex flex-col gap-4 h-full hover:border-secondary transition-colors">
+          <div class="aspect-[3/4] bg-surface-container-low rounded-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCeFqv7x9gIwEaEt4XbJAn_zHyeZRiV4CiEwMvy8KqTuDQ1UV0xbfEB1gARB4RYpVeTPlGk3t3zodU58AV_8RBQLKlGva0MHhPx8adnAiYfPKF3lYqfJxT3aPjlH8KWut354y7WWYghVoBqxhvn0ixWTEEyhfWTlYOBnvCB11nImkxumoku_lEiaYQRjyg-0tnJgZNfL9fxIULkpePN6AIds-wed9eSRLhjlwlVqQwjKnfueu87iqUe" alt="The Sun Veil" class="w-full h-full object-cover" data-stitch-original-src="7ab7714c271b9f7f===../../images/prod_cleanser.jpg">
+          </div>
+          <header class="flex flex-col gap-1 flex-1">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Sunscreen</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">4.8 (112)</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface">The Sun Veil</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Invisible SPF 50 daily protection</p>
+          </header>
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-on-surface tabular-nums">$52.00</span>
+            <span class="font-label text-label-sm text-primary uppercase">Quick View</span>
+          </div>
+          <button type="button" data-add-skin class="w-full py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors">Add to Bag</button>
+        </article>
+
+        <!-- 5. The Renewal Mask -->
+        <article data-tags="Dry skin,Dullness" class="skin-card bg-surface border border-outline-variant rounded-sm p-4 flex flex-col gap-4 h-full hover:border-secondary transition-colors">
+          <div class="aspect-[3/4] bg-surface-container-low rounded-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBO7cN4DZmaw2sshHXwP8-bL2dkLKl9KWZea7CHhc2np9dS1o8yuJaQIHJfcyxtY8oZf6Ofl2Fuh7HsSRNff5ZcISToFJ08rZb7Hf7r4nmmmqJQUaiH7lm_GxPuI86n1bSCOzKkZMUBJWOb-IthQzMaMyviHDvtjqyhUVy9JgI4-TnRlC4dXVWnD0nXCaoeq-FTCVWjDAFaNbNJV3Oo4P36RVgMsGBjUHIB-F1ELsCOaKikSw4" alt="The Renewal Mask" class="w-full h-full object-cover" data-stitch-original-src="6fdbd94d539adf9d===../../images/prod_cream.jpg">
+          </div>
+          <header class="flex flex-col gap-1 flex-1">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Face Mask</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">4.8 (91)</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface">The Renewal Mask</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Deep overnight hydration mask</p>
+          </header>
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-on-surface tabular-nums">$68.00</span>
+            <span class="font-label text-label-sm text-primary uppercase">Quick View</span>
+          </div>
+          <button type="button" data-add-skin class="w-full py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors">Add to Bag</button>
+        </article>
+
+        <!-- 6. The Eye Elixir -->
+        <article data-tags="Fine lines,Dry skin" class="skin-card bg-surface border border-outline-variant rounded-sm p-4 flex flex-col gap-4 h-full hover:border-secondary transition-colors">
+          <div class="aspect-[3/4] bg-surface-container-low rounded-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5AuXk5dfxQtu6DQgWzmYp4ZLzUwKKrSvdOgDSx1mgLZ1ZFh1wwZ14mRXJFnop0FulCzqVhWPrAOayIMpVKGCEsWY-UTQxRo3hOLcUjIdVyd-u20kD79bk5n1P7EbOS0XfiHpcCkSBmGW4nM1gXm6zwNvZ-YSKDiaMfp7lG1WmRMHI1oiiVJ4P63Q7xXbhOuriTq2x2wBeUm3OfrmUvbcAnvRx_OTeKkJ43Kc4JZzHbyBNCEU" alt="The Eye Elixir" class="w-full h-full object-cover" data-stitch-original-src="eb14dbe0e3c32bb6===../../images/prod_serum.jpg">
+          </div>
+          <header class="flex flex-col gap-1 flex-1">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Eye Cream</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">4.7 (76)</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface">The Eye Elixir</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Peptide under-eye brightening</p>
+          </header>
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-on-surface tabular-nums">$58.00</span>
+            <span class="font-label text-label-sm text-primary uppercase">Quick View</span>
+          </div>
+          <button type="button" data-add-skin class="w-full py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors">Add to Bag</button>
+        </article>
+
+        <!-- 7. The Skin Essence -->
+        <article data-tags="Sensitive skin,Combination skin,Dry skin" class="skin-card bg-surface border border-outline-variant rounded-sm p-4 flex flex-col gap-4 h-full hover:border-secondary transition-colors">
+          <div class="aspect-[3/4] bg-surface-container-low rounded-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCeFqv7x9gIwEaEt4XbJAn_zHyeZRiV4CiEwMvy8KqTuDQ1UV0xbfEB1gARB4RYpVeTPlGk3t3zodU58AV_8RBQLKlGva0MHhPx8adnAiYfPKF3lYqfJxT3aPjlH8KWut354y7WWYghVoBqxhvn0ixWTEEyhfWTlYOBnvCB11nImkxumoku_lEiaYQRjyg-0tnJgZNfL9fxIULkpePN6AIds-wed9eSRLhjlwlVqQwjKnfueu87iqUe" alt="The Skin Essence" class="w-full h-full object-cover" data-stitch-original-src="7ab7714c271b9f7f===../../images/prod_cleanser.jpg">
+          </div>
+          <header class="flex flex-col gap-1 flex-1">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Toner</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">4.8 (88)</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface">The Skin Essence</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Soothing botanical preparation</p>
+          </header>
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-on-surface tabular-nums">$48.00</span>
+            <span class="font-label text-label-sm text-primary uppercase">Quick View</span>
+          </div>
+          <button type="button" data-add-skin class="w-full py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors">Add to Bag</button>
+        </article>
+
+        <!-- 8. The Smooth Polish -->
+        <article data-tags="Oily skin,Dullness,Combination skin" class="skin-card bg-surface border border-outline-variant rounded-sm p-4 flex flex-col gap-4 h-full hover:border-secondary transition-colors">
+          <div class="aspect-[3/4] bg-surface-container-low rounded-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBO7cN4DZmaw2sshHXwP8-bL2dkLKl9KWZea7CHhc2np9dS1o8yuJaQIHJfcyxtY8oZf6Ofl2Fuh7HsSRNff5ZcISToFJ08rZb7Hf7r4nmmmqJQUaiH7lm_GxPuI86n1bSCOzKkZMUBJWOb-IthQzMaMyviHDvtjqyhUVy9JgI4-TnRlC4dXVWnD0nXCaoeq-FTCVWjDAFaNbNJV3Oo4P36RVgMsGBjUHIB-F1ELsCOaKikSw4" alt="The Smooth Polish" class="w-full h-full object-cover" data-stitch-original-src="6fdbd94d539adf9d===../../images/prod_cream.jpg">
+          </div>
+          <header class="flex flex-col gap-1 flex-1">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Exfoliator</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">4.9 (64)</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface">The Smooth Polish</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Gentle enzyme resurfacing</p>
+          </header>
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-on-surface tabular-nums">$54.00</span>
+            <span class="font-label text-label-sm text-primary uppercase">Quick View</span>
+          </div>
+          <button type="button" data-add-skin class="w-full py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors">Add to Bag</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-charcoal text-pure-white pt-section pb-10">
+    <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-12 border-b border-outline">
+        <div class="md:col-span-4 flex flex-col gap-3">
+          <span class="font-display text-headline-md tracking-widest uppercase text-pure-white">AURELIA</span>
+          <p class="font-body text-body-sm text-soft-lavender max-w-xs">The Art of Everyday Beauty. Luxury skincare and colour cosmetics crafted for modern rituals.</p>
+        </div>
+        <div class="md:col-span-2 flex flex-col gap-3">
+          <h3 class="font-label text-label-md text-champagne-gold uppercase">Shop</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-pure-white">
+            <li><a href="#top" class="hover:text-soft-lavender">Skincare</a></li>
+            <li><a href="#makeup" class="hover:text-soft-lavender">Makeup</a></li>
+            <li><a href="#new-arrivals" class="hover:text-soft-lavender">New Arrivals</a></li>
+            <li><a href="#bestsellers" class="hover:text-soft-lavender">Bestsellers</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-3">
+          <h3 class="font-label text-label-md text-champagne-gold uppercase">Brand</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-pure-white">
+            <li><a href="#about" class="hover:text-soft-lavender">About Us</a></li>
+            <li><a href="#journal" class="hover:text-soft-lavender">Beauty Journal</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-3">
+          <h3 class="font-label text-label-md text-champagne-gold uppercase">Customer Care</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-pure-white">
+            <li><a href="#contact" class="hover:text-soft-lavender">Contact Us</a></li>
+            <li><a href="#top" class="hover:text-soft-lavender">Instagram · @aureliabeauty</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-body-sm text-soft-lavender">
+        <p>© 2026 AURELIA Beauty. All rights reserved.</p>
+        <div class="flex items-center gap-6"><span>Privacy Policy</span><span>Terms of Service</span></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var count = 2;
+      var badge = document.getElementById('skin-bag-count');
+      document.querySelectorAll('[data-add-skin]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          count += 1;
+          badge.textContent = String(count);
+        });
+      });
+
+      document.querySelectorAll('.skin-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var f = btn.getAttribute('data-skin-filter');
+          document.querySelectorAll('.skin-filter-btn').forEach(function (b) {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('border', 'border-outline-variant', 'bg-surface-container-low', 'text-on-surface');
+          });
+          btn.classList.add('bg-primary', 'text-on-primary');
+          btn.classList.remove('border', 'border-outline-variant', 'bg-surface-container-low', 'text-on-surface');
+          document.querySelectorAll('.skin-card').forEach(function (card) {
+            card.hidden = f !== 'all' && card.getAttribute('data-tags').indexOf(f) === -1;
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

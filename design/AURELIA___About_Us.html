@@ -1,0 +1,175 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURELIA — About Us</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7ba94a5dcb0b10d3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-purple': '#6E5188',
+        'soft-lavender': '#C8B5D9',
+        'warm-cream': '#F7F2E9',
+        'pure-white': '#FFFFFF',
+        'champagne-gold': '#C5A46D',
+        'charcoal': '#29252D',
+        'primary': '#6E5188',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F1DBFF',
+        'on-primary-container': '#290D41',
+        'secondary': '#C8B5D9',
+        'on-secondary': '#221631',
+        'tertiary': '#C5A46D',
+        'on-tertiary': '#271900',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F7F2E9',
+        'surface-container': '#EFE8DC',
+        'surface-container-high': '#E6DDD0',
+        'on-surface': '#29252D',
+        'on-surface-variant': '#4A454E',
+        'outline': '#7B757F',
+        'outline-variant': '#E8E0EB',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '48px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-hover': '450ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'image-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <div class="bg-primary text-on-primary px-page-margin-mobile lg:px-page-margin py-2.5 text-center">
+    <p class="font-body text-body-sm tracking-wide">Complimentary shipping on orders over $95 · Discover the New Silk Radiance Collection</p>
+  </div>
+
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+    <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="#top" class="font-display text-headline-md text-on-surface tracking-widest uppercase">AURELIA</a>
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="#home" class="font-label text-label-lg text-on-surface hover:text-primary uppercase">Home</a>
+        <a href="#skincare" class="font-label text-label-lg text-on-surface hover:text-primary uppercase">Skincare</a>
+        <a href="#makeup" class="font-label text-label-lg text-on-surface hover:text-primary uppercase">Makeup</a>
+        <a href="#new-arrivals" class="font-label text-label-lg text-on-surface hover:text-primary uppercase">New Arrivals</a>
+        <a href="#bestsellers" class="font-label text-label-lg text-on-surface hover:text-primary uppercase">Bestsellers</a>
+        <a href="#top" class="font-label text-label-lg text-primary border-b border-primary pb-0.5 uppercase">About Us</a>
+      </nav>
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" aria-label="Shopping Bag" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container-low"><span class="material-symbols-outlined text-title-lg">shopping_bag</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <section class="bg-surface-container-low py-section lg:py-section-lg border-b border-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 flex flex-col gap-5">
+          <span class="font-label text-label-md text-primary uppercase">Our Story</span>
+          <h1 class="font-display text-display-md-mobile lg:text-display-md text-on-surface">Beauty Should Feel Personal, Effortless &amp; Luxurious.</h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+            AURELIA believes that beauty is an expression of individuality. With a thoughtfully curated collection of skincare and makeup essentials, we aim to make every beauty routine feel like a luxurious experience.
+          </p>
+        </div>
+        <div class="lg:col-span-6">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAgZRMsQhQJQH68pa5ep1Gz-3qwdh68ylED-dZwoa6uc8oFIDIdnKBZoueU8Q8cw8MZMlQZWkxd4SpvP7vyhQ4VKrO8mkOSyrrkYc28ok7s4pfMAF-Cxd25QgZ45o8N7nMI6KhL3cqa95jHU8rFk4YQ8Vqs56b5RXVo5Qw9J2GSJaYIR96y3Ks4h_a4pzvTLZamvMNzYMJu4_CyOC_ySqkNRIo92v2q_WVx0dS9gBCo3kH0Zrr3Yv3S" alt="AURELIA Atelier" class="w-full aspect-[4/3] object-cover rounded-sm border border-outline-variant" data-stitch-original-src="2bd2fe8c7820eb5e===../../images/brand_atelier.jpg">
+        </div>
+      </div>
+    </section>
+
+    <section class="py-section bg-surface">
+      <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+        <div class="bg-surface-container-low border border-outline-variant rounded-sm p-8 flex flex-col gap-3">
+          <span class="font-label text-label-md text-primary uppercase">Mission</span>
+          <h2 class="font-headline text-headline-sm text-on-surface">Everyday Rituals</h2>
+          <p class="font-body text-body-md text-on-surface-variant">To elevate daily skincare and colour routines into calm, restorative moments of self-care.</p>
+        </div>
+        <div class="bg-surface-container-low border border-outline-variant rounded-sm p-8 flex flex-col gap-3">
+          <span class="font-label text-label-md text-primary uppercase">Philosophy</span>
+          <h2 class="font-headline text-headline-sm text-on-surface">Skin-First Colour</h2>
+          <p class="font-body text-body-md text-on-surface-variant">Every makeup formula is infused with barrier-supporting botanicals so colour nourishes as it wears.</p>
+        </div>
+        <div class="bg-surface-container-low border border-outline-variant rounded-sm p-8 flex flex-col gap-3">
+          <span class="font-label text-label-md text-primary uppercase">Quality</span>
+          <h2 class="font-headline text-headline-sm text-on-surface">Conscious Craft</h2>
+          <p class="font-body text-body-md text-on-surface-variant">Dermatologically tested, cruelty-free formulations housed in recyclable frosted glass vessels.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-charcoal text-pure-white pt-section pb-10">
+    <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-body-sm text-soft-lavender">
+      <span class="font-display text-headline-md tracking-widest uppercase text-pure-white">AURELIA</span>
+      <p>© 2026 AURELIA Beauty. All rights reserved.</p>
+    </div>
+  </footer>
+
+
+</body></html>

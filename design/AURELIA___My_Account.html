@@ -1,0 +1,486 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURELIA — My Account</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7ba94a5dcb0b10d3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-purple': '#6E5188',
+        'soft-lavender': '#C8B5D9',
+        'warm-cream': '#F7F2E9',
+        'pure-white': '#FFFFFF',
+        'champagne-gold': '#C5A46D',
+        'charcoal': '#29252D',
+        'primary': '#6E5188',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F1DBFF',
+        'on-primary-container': '#290D41',
+        'secondary': '#C8B5D9',
+        'on-secondary': '#221631',
+        'tertiary': '#C5A46D',
+        'on-tertiary': '#271900',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F7F2E9',
+        'surface-container': '#EFE8DC',
+        'surface-container-high': '#E6DDD0',
+        'on-surface': '#29252D',
+        'on-surface-variant': '#4A454E',
+        'outline': '#7B757F',
+        'outline-variant': '#E8E0EB',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '48px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-hover': '450ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'image-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Announcement Bar -->
+  <div class="bg-primary text-on-primary px-page-margin-mobile lg:px-page-margin py-2.5 text-center">
+    <p data-design-text-token="body-sm" class="font-body text-body-sm tracking-wide">
+      Complimentary shipping on orders over $95 · Discover the New Silk Radiance Collection
+    </p>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+    <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="../homepage/Homepage.html" class="font-display text-headline-md text-on-surface tracking-widest uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+        <span data-design-text-token="headline-md">AURELIA</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="../homepage/Homepage.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">Home</a>
+        <a href="../skincare/Skincare.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">Skincare</a>
+        <a href="../makeup/Makeup.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">Makeup</a>
+        <a href="../new-arrivals/NewArrivals.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">New Arrivals</a>
+        <a href="../bestsellers/Bestsellers.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">Bestsellers</a>
+        <a href="../about-us/AboutUs.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">About Us</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../skincare/Skincare.html" aria-label="Search products" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+        </a>
+        <a href="MyAccount.html" aria-label="My Account" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        </a>
+        <a href="#wishlist" aria-label="Wishlist" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite_border</span>
+        </a>
+        <a href="../shopping-bag/ShoppingBag.html" aria-label="Shopping Bag" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container-low hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+          <span class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+            <span data-design-text-token="label-sm">3</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Account Hero -->
+    <section class="bg-surface-container-low border-b border-outline-variant py-10">
+      <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">AURELIA Privé Member</span>
+          <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-on-surface">Welcome Back, Camille</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-balance">camille.laurent@example.com · Member since 2024</p>
+        </div>
+        <a href="../homepage/Homepage.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary uppercase">Sign Out</a>
+      </div>
+    </section>
+
+    <!-- Account Dashboard -->
+    <section class="py-section">
+      <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Sidebar Nav -->
+        <aside class="lg:col-span-3 flex flex-row lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0">
+          <button type="button" data-tab="overview" class="acct-tab text-left px-4 py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase whitespace-nowrap">Overview</button>
+          <button type="button" data-tab="orders" class="acct-tab text-left px-4 py-3 rounded-sm bg-surface-container-low text-on-surface hover:text-primary font-label text-label-lg uppercase whitespace-nowrap">Orders &amp; Tracking</button>
+          <button type="button" data-tab="addresses" class="acct-tab text-left px-4 py-3 rounded-sm bg-surface-container-low text-on-surface hover:text-primary font-label text-label-lg uppercase whitespace-nowrap">Saved Addresses</button>
+          <button type="button" data-tab="wishlist" class="acct-tab text-left px-4 py-3 rounded-sm bg-surface-container-low text-on-surface hover:text-primary font-label text-label-lg uppercase whitespace-nowrap">Wishlist (3)</button>
+          <button type="button" data-tab="returns" class="acct-tab text-left px-4 py-3 rounded-sm bg-surface-container-low text-on-surface hover:text-primary font-label text-label-lg uppercase whitespace-nowrap">Returns &amp; Refunds</button>
+        </aside>
+
+        <!-- Main Panels -->
+        <div class="lg:col-span-9">
+          <!-- Overview Panel -->
+          <div id="panel-overview" class="acct-panel flex flex-col gap-8">
+            <div class="bg-surface-container-low border border-outline-variant rounded-sm p-6 flex flex-col gap-5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Latest Order · #AUR-2026-8419</span>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface mt-0.5">In Transit · Arriving Dec 24</h2>
+                </div>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">$265.68</span>
+              </div>
+
+              <!-- Progress Stepper -->
+              <div class="grid grid-cols-4 gap-2 pt-2">
+                <div class="flex flex-col gap-1.5">
+                  <div class="h-1.5 bg-primary rounded-full"></div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Ordered</span>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <div class="h-1.5 bg-primary rounded-full"></div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Packed</span>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <div class="h-1.5 bg-primary rounded-full"></div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">In Transit</span>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <div class="h-1.5 bg-outline-variant rounded-full"></div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Delivered</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="border border-outline-variant rounded-sm p-6 flex flex-col gap-3">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Profile Details</span>
+                <p data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Camille Laurent</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">camille.laurent@example.com<br>+1 (212) 555-0182</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary pt-1">Skin Profile: Combination · Radiance Focus</p>
+              </div>
+              <div class="border border-outline-variant rounded-sm p-6 flex flex-col gap-3">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Default Address</span>
+                <p data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">New York Residence</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">418 Mercer Street, Apt 6B<br>New York, NY 10013, United States</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Orders Panel -->
+          <div id="panel-orders" hidden class="acct-panel flex flex-col gap-6">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Order History &amp; Tracking</h2>
+            <div class="flex flex-col gap-4">
+              <article class="border border-outline-variant rounded-sm p-6 flex flex-col gap-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant pb-4">
+                  <div>
+                    <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Order #AUR-2026-8419</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Placed Dec 21, 2026 · Tracking: 1Z999AA10123456784</p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm uppercase">In Transit</span>
+                </div>
+                <div class="flex items-center gap-4">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5AuXk5dfxQtu6DQgWzmYp4ZLzUwKKrSvdOgDSx1mgLZ1ZFh1wwZ14mRXJFnop0FulCzqVhWPrAOayIMpVKGCEsWY-UTQxRo3hOLcUjIdVyd-u20kD79bk5n1P7EbOS0XfiHpcCkSBmGW4nM1gXm6zwNvZ-YSKDiaMfp7lG1WmRMHI1oiiVJ4P63Q7xXbhOuriTq2x2wBeUm3OfrmUvbcAnvRx_OTeKkJ43Kc4JZzHbyBNCEU" alt="Lumière Cellular Renewal Serum" class="w-14 h-18 object-cover rounded-sm" data-stitch-original-src="eb14dbe0e3c32bb6===../../images/prod_serum.jpg">
+                  <div class="flex-1">
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Lumière Cellular Renewal Serum + 2 more items</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Total: $265.68</p>
+                  </div>
+                  <a href="../shopping-bag/ShoppingBag.html" class="px-4 py-2 rounded-sm border border-primary text-primary font-label text-label-sm uppercase hover:bg-primary hover:text-on-primary transition-colors">Reorder</a>
+                </div>
+              </article>
+
+              <article class="border border-outline-variant rounded-sm p-6 flex flex-col gap-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant pb-4">
+                  <div>
+                    <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Order #AUR-2026-7102</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Placed Nov 12, 2026 · Delivered Nov 16, 2026</p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-surface-container text-on-surface font-label text-label-sm uppercase">Delivered</span>
+                </div>
+                <div class="flex items-center gap-4">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkKpY6lgkxnpfUy5ECWF1uiD1GigVALjmDbmAYtUSiLtOPtHBXxeovnWCaBFZOewgdjfovqI_kr7ZRwj2blOHjEks1brMnE1T5UCvYFLNoF_SaOV967k2y3kn0op5uqXiD9RD_j50JqFciwp6aYaY-SKvlsghSz9X_kunSLVSzu86mKvvLxTjMcJCJ_7FBEg6VGncLk4nD_EFq1OvZ3yGgKo4k-ivxqXPzypxijbt4vfnuQE9n" alt="Atelier Quartet Eyeshadow" class="w-14 h-18 object-cover rounded-sm" data-stitch-original-src="2431edcda34f8cce===../../images/prod_palette.jpg">
+                  <div class="flex-1">
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Atelier Quartet Eyeshadow (Lavender Dusk)</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Total: $68.00</p>
+                  </div>
+                  <a href="../shopping-bag/ShoppingBag.html" class="px-4 py-2 rounded-sm border border-primary text-primary font-label text-label-sm uppercase hover:bg-primary hover:text-on-primary transition-colors">Reorder</a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Saved Addresses Panel -->
+          <div id="panel-addresses" hidden class="acct-panel flex flex-col gap-6">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Saved Addresses</h2>
+              <button id="add-addr-btn" type="button" class="px-4 py-2 rounded-sm bg-primary text-on-primary font-label text-label-sm uppercase hover:bg-on-primary-container transition-colors">Add New Address</button>
+            </div>
+
+            <form id="new-address-form" hidden class="bg-surface-container-low border border-outline-variant rounded-sm p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input id="addr-label" type="text" required placeholder="Label (e.g. Studio)" class="px-3.5 py-2.5 bg-surface border border-outline rounded-sm font-body text-body-md text-on-surface">
+              <input id="addr-street" type="text" required placeholder="Street Address" class="px-3.5 py-2.5 bg-surface border border-outline rounded-sm font-body text-body-md text-on-surface">
+              <input id="addr-city" type="text" required placeholder="City, State ZIP" class="px-3.5 py-2.5 bg-surface border border-outline rounded-sm font-body text-body-md text-on-surface">
+              <button type="submit" class="px-4 py-2.5 rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase">Save Address</button>
+            </form>
+
+            <div id="addresses-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="border border-primary rounded-sm p-6 flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">New York Residence</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Default</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Camille Laurent<br>418 Mercer Street, Apt 6B<br>New York, NY 10013</p>
+              </div>
+              <div class="border border-outline-variant rounded-sm p-6 flex flex-col gap-2">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Paris Pied-à-Terre</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Camille Laurent<br>14 Rue Saint-Honoré<br>75001 Paris, France</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wishlist Panel -->
+          <div id="panel-wishlist" hidden class="acct-panel flex flex-col gap-6">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Saved Wishlist</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <article class="border border-outline-variant rounded-sm overflow-hidden flex flex-col">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5do3SKDmy92StGSZDCctwTJRsVeOdzQM80BMoDZG7ySewqHF6JEsPnWcyifFd4DHFYDfk_6CUCkOpl5eT9w8uXUIJb6RFiYIxlRNQJm_CNg3w7bk9z7SVsp32MBWuxgLXfEdkBhCjb-FyX6MT2-QxDPEpKHlLveG9GvA93xuCRyz-Avztv9M2S6UUkoKjYQ5ZIagNepYh8bw_CkhIbaQe5hIDD_wdQXZpRqdhwPpJ7cAeXHw" alt="Silk Veil Powder Blush" class="aspect-[3/4] w-full object-cover bg-surface-container-low" data-stitch-original-src="34a3c181f95ee102===../../images/prod_blush.jpg">
+                <div class="p-4 flex flex-col gap-3">
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Silk Veil Powder Blush</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">$48.00 · Soft Peony</p>
+                  </div>
+                  <a href="../shopping-bag/ShoppingBag.html" class="w-full text-center py-2.5 rounded-sm bg-primary text-on-primary font-label text-label-sm uppercase hover:bg-on-primary-container transition-colors">Move to Bag</a>
+                </div>
+              </article>
+
+              <article class="border border-outline-variant rounded-sm overflow-hidden flex flex-col">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCeFqv7x9gIwEaEt4XbJAn_zHyeZRiV4CiEwMvy8KqTuDQ1UV0xbfEB1gARB4RYpVeTPlGk3t3zodU58AV_8RBQLKlGva0MHhPx8adnAiYfPKF3lYqfJxT3aPjlH8KWut354y7WWYghVoBqxhvn0ixWTEEyhfWTlYOBnvCB11nImkxumoku_lEiaYQRjyg-0tnJgZNfL9fxIULkpePN6AIds-wed9eSRLhjlwlVqQwjKnfueu87iqUe" alt="Velvet Botanical Cleanser" class="aspect-[3/4] w-full object-cover bg-surface-container-low" data-stitch-original-src="7ab7714c271b9f7f===../../images/prod_cleanser.jpg">
+                <div class="p-4 flex flex-col gap-3">
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Velvet Botanical Cleanser</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">$56.00 · 150 ml</p>
+                  </div>
+                  <a href="../shopping-bag/ShoppingBag.html" class="w-full text-center py-2.5 rounded-sm bg-primary text-on-primary font-label text-label-sm uppercase hover:bg-on-primary-container transition-colors">Move to Bag</a>
+                </div>
+              </article>
+
+              <article class="border border-outline-variant rounded-sm overflow-hidden flex flex-col">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzWbNDCbdVRFUt0NrkFgSgS1v8NzO4qocIVyeJBiiaX1dyayUMQVjsmrggkKBYnAGZgQUqbKvsts2qcbp-F_br7JsXVc2nG-yQZ7aokHyNKrC8vpSX_OUm7thXgJDU7fSI3_5J0OkiezP5v9Gy7HtqTrdSxhH1hwpag4FHH1n1CyuXnXC3Nzrz7SfSMlQSJpzpKAvDyaxm9vFeBG7kOkXyodA1SFnFAopupf1U0bX9mph5Cw" alt="Nectar Radiance Lip Gloss" class="aspect-[3/4] w-full object-cover bg-surface-container-low" data-stitch-original-src="fc81a0cc739bdb4e===../../images/prod_gloss.jpg">
+                <div class="p-4 flex flex-col gap-3">
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Nectar Radiance Lip Gloss</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">$36.00 · Champagne Nectar</p>
+                  </div>
+                  <a href="../shopping-bag/ShoppingBag.html" class="w-full text-center py-2.5 rounded-sm bg-primary text-on-primary font-label text-label-sm uppercase hover:bg-on-primary-container transition-colors">Move to Bag</a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Returns & Refunds Panel -->
+          <div id="panel-returns" hidden class="acct-panel flex flex-col gap-6">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Returns &amp; Refunds</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              AURELIA offers complimentary 30-day returns on unopened or gently sampled items.
+            </p>
+            <form id="return-form" class="bg-surface-container-low border border-outline-variant rounded-sm p-6 flex flex-col gap-4 max-w-xl">
+              <div class="flex flex-col gap-1.5">
+                <label for="ret-order" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase">Select Order</label>
+                <select id="ret-order" class="px-3.5 py-2.5 bg-surface border border-outline rounded-sm font-body text-body-md text-on-surface">
+                  <option>Order #AUR-2026-8419 — Lumière Serum ($110.00)</option>
+                  <option>Order #AUR-2026-7102 — Atelier Quartet Eyeshadow ($68.00)</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="ret-reason" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase">Reason for Return</label>
+                <select id="ret-reason" class="px-3.5 py-2.5 bg-surface border border-outline rounded-sm font-body text-body-md text-on-surface">
+                  <option>Shade exchange requested</option>
+                  <option>Skin sensitivity</option>
+                  <option>Ordered by mistake</option>
+                </select>
+              </div>
+              <button type="submit" class="self-start px-6 py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase hover:bg-on-primary-container transition-colors">
+                <span data-design-text-token="label-lg">Submit Return Request</span>
+              </button>
+              <p id="return-status" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-primary">
+                Return label #RET-4491 generated and sent to camille.laurent@example.com.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-charcoal text-pure-white pt-section pb-10">
+    <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-12 border-b border-outline">
+        <div class="md:col-span-4 flex flex-col gap-3">
+          <span data-design-text-token="headline-md" class="font-display text-headline-md tracking-widest uppercase text-pure-white">AURELIA</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-lavender max-w-xs">
+            The Art of Everyday Beauty. Luxury skincare and colour cosmetics crafted for modern rituals.
+          </p>
+        </div>
+        <div class="md:col-span-2 flex flex-col gap-3">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-champagne-gold uppercase">Shop</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-pure-white">
+            <li><a href="../skincare/Skincare.html" class="hover:text-soft-lavender transition-colors">Skincare</a></li>
+            <li><a href="../makeup/Makeup.html" class="hover:text-soft-lavender transition-colors">Makeup</a></li>
+            <li><a href="../new-arrivals/NewArrivals.html" class="hover:text-soft-lavender transition-colors">New Arrivals</a></li>
+            <li><a href="../bestsellers/Bestsellers.html" class="hover:text-soft-lavender transition-colors">Bestsellers</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-3">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-champagne-gold uppercase">Brand</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-pure-white">
+            <li><a href="../about-us/AboutUs.html" class="hover:text-soft-lavender transition-colors">About Us</a></li>
+            <li><a href="../beauty-journal/BeautyJournal.html" class="hover:text-soft-lavender transition-colors">Beauty Journal</a></li>
+            <li><a href="MyAccount.html" class="hover:text-soft-lavender transition-colors">My Account</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-3">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-champagne-gold uppercase">Customer Care</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-pure-white">
+            <li><a href="../contact-us/ContactUs.html" class="hover:text-soft-lavender transition-colors">Contact Us</a></li>
+            <li><a href="../contact-us/ContactUs.html#faq" class="hover:text-soft-lavender transition-colors">Shipping &amp; Returns</a></li>
+            <li><a href="../contact-us/ContactUs.html" class="hover:text-soft-lavender transition-colors">Instagram · @aureliabeauty</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-body-sm text-soft-lavender">
+        <p data-design-text-token="body-sm">© 2026 AURELIA Beauty. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="../contact-us/ContactUs.html" class="hover:text-pure-white transition-colors">Privacy Policy</a>
+          <a href="../contact-us/ContactUs.html" class="hover:text-pure-white transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.acct-tab');
+      var panels = document.querySelectorAll('.acct-panel');
+
+      function activateTab(tabName) {
+        tabs.forEach(function (t) {
+          if (t.getAttribute('data-tab') === tabName) {
+            t.className = 'acct-tab text-left px-4 py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase whitespace-nowrap';
+          } else {
+            t.className = 'acct-tab text-left px-4 py-3 rounded-sm bg-surface-container-low text-on-surface hover:text-primary font-label text-label-lg uppercase whitespace-nowrap';
+          }
+        });
+        panels.forEach(function (p) {
+          p.hidden = p.id !== 'panel-' + tabName;
+        });
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activateTab(tab.getAttribute('data-tab'));
+        });
+      });
+
+      if (window.location.hash === '#wishlist') {
+        activateTab('wishlist');
+      }
+
+      document.getElementById('add-addr-btn').addEventListener('click', function () {
+        var f = document.getElementById('new-address-form');
+        f.hidden = !f.hidden;
+      });
+
+      document.getElementById('new-address-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var label = document.getElementById('addr-label').value.trim();
+        var street = document.getElementById('addr-street').value.trim();
+        var city = document.getElementById('addr-city').value.trim();
+        var card = document.createElement('div');
+        card.className = 'border border-outline-variant rounded-sm p-6 flex flex-col gap-2';
+        card.innerHTML =
+          '<span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">' + label + '</span>' +
+          '<p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Camille Laurent<br>' + street + '<br>' + city + '</p>';
+        document.getElementById('addresses-grid').appendChild(card);
+        e.target.reset();
+        e.target.hidden = true;
+      });
+
+      document.getElementById('return-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('return-status').hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>

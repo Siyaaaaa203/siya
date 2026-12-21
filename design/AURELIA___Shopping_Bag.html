@@ -1,0 +1,774 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURELIA — Shopping Bag</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7ba94a5dcb0b10d3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-purple': '#6E5188',
+        'soft-lavender': '#C8B5D9',
+        'warm-cream': '#F7F2E9',
+        'pure-white': '#FFFFFF',
+        'champagne-gold': '#C5A46D',
+        'charcoal': '#29252D',
+        'primary': '#6E5188',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F1DBFF',
+        'on-primary-container': '#290D41',
+        'secondary': '#C8B5D9',
+        'on-secondary': '#221631',
+        'tertiary': '#C5A46D',
+        'on-tertiary': '#271900',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F7F2E9',
+        'surface-container': '#EFE8DC',
+        'surface-container-high': '#E6DDD0',
+        'on-surface': '#29252D',
+        'on-surface-variant': '#4A454E',
+        'outline': '#7B757F',
+        'outline-variant': '#E8E0EB',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '48px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-hover': '450ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'image-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Announcement Bar -->
+  <div class="bg-primary text-on-primary px-page-margin-mobile lg:px-page-margin py-2.5 text-center">
+    <p data-design-text-token="body-sm" class="font-body text-body-sm tracking-wide">
+      Complimentary shipping on orders over $95 · Discover the New Silk Radiance Collection
+    </p>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+    <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="../homepage/Homepage.html" class="font-display text-headline-md text-on-surface tracking-widest uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+        <span data-design-text-token="headline-md">AURELIA</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="../homepage/Homepage.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">Home</a>
+        <a href="../skincare/Skincare.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">Skincare</a>
+        <a href="../makeup/Makeup.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">Makeup</a>
+        <a href="../new-arrivals/NewArrivals.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">New Arrivals</a>
+        <a href="../bestsellers/Bestsellers.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">Bestsellers</a>
+        <a href="../about-us/AboutUs.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change uppercase">About Us</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../skincare/Skincare.html" aria-label="Search products" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface transition-colors duration-state-change hover:bg-surface-container-low hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+        </a>
+        <a href="../my-account/MyAccount.html" aria-label="My Account" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface transition-colors duration-state-change hover:bg-surface-container-low hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_outline</span>
+        </a>
+        <a href="../my-account/MyAccount.html#wishlist" aria-label="Wishlist" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface transition-colors duration-state-change hover:bg-surface-container-low hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite_border</span>
+        </a>
+        <a href="ShoppingBag.html" aria-label="Shopping Bag" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+          <span id="header-bag-badge" role="status" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+            <span id="header-bag-count" data-design-text-token="label-sm">3</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Page Header -->
+    <section class="bg-surface-container-low border-b border-outline-variant py-10">
+      <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="flex flex-col gap-2">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-label text-label-sm text-on-surface-variant uppercase">
+            <a href="../homepage/Homepage.html" data-design-text-token="label-sm" class="hover:text-primary transition-colors">Home</a>
+            <span aria-hidden="true">/</span>
+            <span data-design-text-token="label-sm" class="text-primary">Shopping Bag</span>
+          </nav>
+          <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile lg:text-display-md text-on-surface">Your Shopping Bag</h1>
+        </div>
+        <a href="../skincare/Skincare.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:underline uppercase tracking-wider inline-flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          Continue Shopping
+        </a>
+      </div>
+    </section>
+
+    <!-- Bag Content -->
+    <section class="py-section">
+      <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin">
+        <!-- Empty Bag State -->
+        <div id="empty-bag-state" hidden class="py-16 text-center max-w-md mx-auto flex flex-col items-center gap-4">
+          <span class="material-symbols-outlined text-display-md text-primary" aria-hidden="true">shopping_bag</span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Your bag is currently empty</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Explore our signature skincare rituals and luminous colour cosmetics to begin your collection.
+          </p>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <a href="../skincare/Skincare.html" class="inline-flex items-center justify-center px-6 py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors">
+              <span data-design-text-token="label-lg">Explore Skincare</span>
+            </a>
+            <a href="../makeup/Makeup.html" class="inline-flex items-center justify-center px-6 py-3 rounded-sm border border-primary text-primary font-label text-label-lg uppercase tracking-wider hover:bg-surface-container-low transition-colors">
+              <span data-design-text-token="label-lg">Explore Makeup</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Active Bag Grid -->
+        <div id="bag-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Left Column: Items & Samples -->
+          <div class="lg:col-span-8 flex flex-col gap-8">
+            <!-- Complimentary Shipping Meter -->
+            <div class="bg-surface-container-low border border-outline-variant rounded-sm p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <p id="shipping-status-text" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                  You have unlocked <strong class="font-semibold text-primary">complimentary luxury shipping</strong>.
+                </p>
+                <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">local_shipping</span>
+              </div>
+              <div class="w-full h-1.5 bg-outline-variant rounded-full overflow-hidden">
+                <div id="shipping-progress-bar" class="h-full bg-primary transition-all duration-300" style="width: 100%;"></div>
+              </div>
+            </div>
+
+            <!-- Bag Items List -->
+            <div id="bag-items-container" class="divide-y divide-outline-variant border-t border-b border-outline-variant">
+              <!-- Item 1 -->
+              <article class="bag-item py-6 flex flex-col sm:flex-row gap-6" data-id="serum" data-price="110" data-qty="1">
+                <a href="../product-detail/ProductDetail.html" class="w-28 sm:w-32 aspect-[3/4] bg-surface-container-low rounded-sm overflow-hidden shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5AuXk5dfxQtu6DQgWzmYp4ZLzUwKKrSvdOgDSx1mgLZ1ZFh1wwZ14mRXJFnop0FulCzqVhWPrAOayIMpVKGCEsWY-UTQxRo3hOLcUjIdVyd-u20kD79bk5n1P7EbOS0XfiHpcCkSBmGW4nM1gXm6zwNvZ-YSKDiaMfp7lG1WmRMHI1oiiVJ4P63Q7xXbhOuriTq2x2wBeUm3OfrmUvbcAnvRx_OTeKkJ43Kc4JZzHbyBNCEU" alt="Lumière Cellular Renewal Serum" class="w-full h-full object-cover" data-stitch-original-src="eb14dbe0e3c32bb6===../../images/prod_serum.jpg">
+                </a>
+                <div class="flex-1 flex flex-col justify-between gap-4">
+                  <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                    <div class="flex flex-col gap-1">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Skincare · Face Serum</span>
+                      <a href="../product-detail/ProductDetail.html" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface hover:text-primary transition-colors">
+                        Lumière Cellular Renewal Serum
+                      </a>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Size: 30 ml / 1.0 fl oz</p>
+                    </div>
+                    <p data-design-text-token="title-lg" class="item-line-total font-title text-title-lg text-on-surface tabular-nums">$110.00</p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div class="inline-flex items-center border border-outline rounded-sm">
+                      <button type="button" aria-label="Decrease quantity" class="qty-dec w-9 h-9 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low transition-colors">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+                      </button>
+                      <span data-design-text-token="label-lg" class="qty-val w-10 text-center font-label text-label-lg tabular-nums">1</span>
+                      <button type="button" aria-label="Increase quantity" class="qty-inc w-9 h-9 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low transition-colors">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                      </button>
+                    </div>
+
+                    <div class="flex items-center gap-5">
+                      <button type="button" class="save-wishlist-btn inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant hover:text-primary uppercase transition-colors">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span>
+                        <span data-design-text-token="label-sm">Save for Later</span>
+                      </button>
+                      <button type="button" class="remove-item-btn inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant hover:text-error uppercase transition-colors">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_outline</span>
+                        <span data-design-text-token="label-sm">Remove</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Item 2 -->
+              <article class="bag-item py-6 flex flex-col sm:flex-row gap-6" data-id="lipstick" data-price="42" data-qty="1">
+                <a href="../product-detail/ProductDetail.html" class="w-28 sm:w-32 aspect-[3/4] bg-surface-container-low rounded-sm overflow-hidden shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcD8y7GSBI5jACSItmWjdj54BRjVUgOEFCeRZhkyfugdrHmO1kwsXmex4PD20rBaijXXjeINoDiANnqDBtrnuRApDH70bFtypdOUVgWHwNkhBSzsIJF-7u5rGVuAyfWepaps869oKnQUwRT4L46HugWAT1NHjnMt4S7S_7NnsXA5nn5vyTYxCyTpACttcWei4XAYSg79btTisVwub-V_iDfdfxxVIaFxkoivnDT-PW0YH3oeW6ei99" alt="Velours Satin Lipstick" class="w-full h-full object-cover" data-stitch-original-src="1636fd180e121570===../../images/prod_lipstick.jpg">
+                </a>
+                <div class="flex-1 flex flex-col justify-between gap-4">
+                  <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                    <div class="flex flex-col gap-1">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Makeup · Lip Colour</span>
+                      <a href="../product-detail/ProductDetail.html" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface hover:text-primary transition-colors">
+                        Velours Satin Lipstick
+                      </a>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Shade: 04 Rosewood Atelier · 3.5 g</p>
+                    </div>
+                    <p data-design-text-token="title-lg" class="item-line-total font-title text-title-lg text-on-surface tabular-nums">$42.00</p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div class="inline-flex items-center border border-outline rounded-sm">
+                      <button type="button" aria-label="Decrease quantity" class="qty-dec w-9 h-9 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low transition-colors">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+                      </button>
+                      <span data-design-text-token="label-lg" class="qty-val w-10 text-center font-label text-label-lg tabular-nums">1</span>
+                      <button type="button" aria-label="Increase quantity" class="qty-inc w-9 h-9 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low transition-colors">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                      </button>
+                    </div>
+
+                    <div class="flex items-center gap-5">
+                      <button type="button" class="save-wishlist-btn inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant hover:text-primary uppercase transition-colors">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span>
+                        <span data-design-text-token="label-sm">Save for Later</span>
+                      </button>
+                      <button type="button" class="remove-item-btn inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant hover:text-error uppercase transition-colors">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_outline</span>
+                        <span data-design-text-token="label-sm">Remove</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Item 3 -->
+              <article class="bag-item py-6 flex flex-col sm:flex-row gap-6" data-id="cream" data-price="94" data-qty="1">
+                <a href="../product-detail/ProductDetail.html" class="w-28 sm:w-32 aspect-[3/4] bg-surface-container-low rounded-sm overflow-hidden shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBO7cN4DZmaw2sshHXwP8-bL2dkLKl9KWZea7CHhc2np9dS1o8yuJaQIHJfcyxtY8oZf6Ofl2Fuh7HsSRNff5ZcISToFJ08rZb7Hf7r4nmmmqJQUaiH7lm_GxPuI86n1bSCOzKkZMUBJWOb-IthQzMaMyviHDvtjqyhUVy9JgI4-TnRlC4dXVWnD0nXCaoeq-FTCVWjDAFaNbNJV3Oo4P36RVgMsGBjUHIB-F1ELsCOaKikSw4" alt="Crème de Nuit Restorative Moisturiser" class="w-full h-full object-cover" data-stitch-original-src="6fdbd94d539adf9d===../../images/prod_cream.jpg">
+                </a>
+                <div class="flex-1 flex flex-col justify-between gap-4">
+                  <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                    <div class="flex flex-col gap-1">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Skincare · Face Moisturiser</span>
+                      <a href="../product-detail/ProductDetail.html" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface hover:text-primary transition-colors">
+                        Crème de Nuit Restorative Moisturiser
+                      </a>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Size: 50 ml / 1.7 fl oz</p>
+                    </div>
+                    <p data-design-text-token="title-lg" class="item-line-total font-title text-title-lg text-on-surface tabular-nums">$94.00</p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div class="inline-flex items-center border border-outline rounded-sm">
+                      <button type="button" aria-label="Decrease quantity" class="qty-dec w-9 h-9 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low transition-colors">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+                      </button>
+                      <span data-design-text-token="label-lg" class="qty-val w-10 text-center font-label text-label-lg tabular-nums">1</span>
+                      <button type="button" aria-label="Increase quantity" class="qty-inc w-9 h-9 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low transition-colors">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                      </button>
+                    </div>
+
+                    <div class="flex items-center gap-5">
+                      <button type="button" class="save-wishlist-btn inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant hover:text-primary uppercase transition-colors">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span>
+                        <span data-design-text-token="label-sm">Save for Later</span>
+                      </button>
+                      <button type="button" class="remove-item-btn inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant hover:text-error uppercase transition-colors">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_outline</span>
+                        <span data-design-text-token="label-sm">Remove</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Complimentary Ritual Samples -->
+            <div class="bg-surface-container-low border border-outline-variant rounded-sm p-6 flex flex-col gap-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Complimentary Atelier Gift</span>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Select Two Deluxe Ritual Samples</h2>
+                </div>
+                <span id="sample-count-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">2 of 2 Selected</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <label class="sample-option flex items-start gap-3 p-3.5 bg-surface border border-primary rounded-sm cursor-pointer">
+                  <input type="checkbox" checked class="sample-checkbox mt-0.5 rounded-sm border-outline text-primary focus:ring-primary">
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Botanical Silk Cleanser</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">5 ml Travel Vial</span>
+                  </div>
+                </label>
+
+                <label class="sample-option flex items-start gap-3 p-3.5 bg-surface border border-primary rounded-sm cursor-pointer">
+                  <input type="checkbox" checked class="sample-checkbox mt-0.5 rounded-sm border-outline text-primary focus:ring-primary">
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Éclat Silk Serum</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">3 ml Ampoule</span>
+                  </div>
+                </label>
+
+                <label class="sample-option flex items-start gap-3 p-3.5 bg-surface border border-outline-variant rounded-sm cursor-pointer">
+                  <input type="checkbox" class="sample-checkbox mt-0.5 rounded-sm border-outline text-primary focus:ring-primary">
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Petal Veil Blush</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">1.5 g Discovery Card</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Order Summary -->
+          <aside class="lg:col-span-4 bg-surface-container-low border border-outline-variant rounded-sm p-6 lg:sticky lg:top-28 flex flex-col gap-6">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface border-b border-outline-variant pb-4">Order Summary</h2>
+
+            <!-- Promo Code -->
+            <form id="promo-form" class="flex flex-col gap-2">
+              <label for="promo-input" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase">Promotional Code</label>
+              <div class="flex gap-2">
+                <input id="promo-input" type="text" placeholder="Try AURELIA15" class="flex-1 px-3.5 py-2.5 bg-surface border border-outline rounded-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <button type="submit" class="px-4 py-2.5 rounded-sm border border-primary text-primary font-label text-label-lg uppercase hover:bg-primary hover:text-on-primary transition-colors">
+                  <span data-design-text-token="label-lg">Apply</span>
+                </button>
+              </div>
+              <p id="promo-feedback" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-primary"></p>
+            </form>
+
+            <!-- Gift Packaging -->
+            <label class="flex items-start gap-3 pt-1 cursor-pointer">
+              <input id="gift-wrap-toggle" type="checkbox" checked class="mt-0.5 rounded-sm border-outline text-primary focus:ring-primary">
+              <div class="flex flex-col">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Complimentary AURELIA Signature Gift Box</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Cream linen box with lavender silk ribbon</span>
+              </div>
+            </label>
+
+            <!-- Totals -->
+            <div class="flex flex-col gap-3 pt-4 border-t border-outline-variant font-body text-body-md">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-md" class="text-on-surface-variant">Subtotal</span>
+                <span id="summary-subtotal" data-design-text-token="body-md" class="text-on-surface tabular-nums">$246.00</span>
+              </div>
+              <div id="summary-discount-row" hidden class="flex items-center justify-between text-primary">
+                <span data-design-text-token="body-md">Privilege Discount (15%)</span>
+                <span id="summary-discount" data-design-text-token="body-md" class="tabular-nums">-$36.90</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-md" class="text-on-surface-variant">Shipping</span>
+                <span id="summary-shipping" data-design-text-token="body-md" class="text-primary">Complimentary</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-md" class="text-on-surface-variant">Estimated Tax</span>
+                <span id="summary-tax" data-design-text-token="body-md" class="text-on-surface tabular-nums">$19.68</span>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-outline-variant">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Estimated Total</span>
+                <span id="summary-total" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tabular-nums">$265.68</span>
+              </div>
+            </div>
+
+            <a href="../checkout/Checkout.html" class="w-full inline-flex items-center justify-center px-6 py-3.5 rounded-sm bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container transition-colors">
+              <span data-design-text-token="label-lg">Proceed to Checkout</span>
+            </a>
+
+            <div class="flex items-center justify-center gap-2 text-on-surface-variant">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Encrypted luxury checkout &amp; 30-day returns</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete Your Ritual -->
+    <section class="py-section bg-surface-container-low border-t border-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Curated Pairings</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Complete Your Ritual</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <article class="bg-surface border border-outline-variant rounded-sm overflow-hidden flex flex-col">
+            <a href="../product-detail/ProductDetail.html" class="aspect-[3/4] bg-surface-container-low overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5do3SKDmy92StGSZDCctwTJRsVeOdzQM80BMoDZG7ySewqHF6JEsPnWcyifFd4DHFYDfk_6CUCkOpl5eT9w8uXUIJb6RFiYIxlRNQJm_CNg3w7bk9z7SVsp32MBWuxgLXfEdkBhCjb-FyX6MT2-QxDPEpKHlLveG9GvA93xuCRyz-Avztv9M2S6UUkoKjYQ5ZIagNepYh8bw_CkhIbaQe5hIDD_wdQXZpRqdhwPpJ7cAeXHw" alt="Silk Veil Powder Blush" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-stitch-original-src="34a3c181f95ee102===../../images/prod_blush.jpg">
+            </a>
+            <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Makeup</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mt-0.5">Silk Veil Powder Blush</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums mt-1">$48.00</p>
+              </div>
+              <button type="button" class="quick-add-cross w-full py-2.5 rounded-sm border border-primary text-primary font-label text-label-lg uppercase hover:bg-primary hover:text-on-primary transition-colors" data-name="Silk Veil Powder Blush" data-price="48" data-img="../../images/prod_blush.jpg" data-cat="Makeup · Cheek Colour" data-meta="Shade: Soft Peony · 6 g">
+                <span data-design-text-token="label-lg">Add to Bag</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-outline-variant rounded-sm overflow-hidden flex flex-col">
+            <a href="../product-detail/ProductDetail.html" class="aspect-[3/4] bg-surface-container-low overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCeFqv7x9gIwEaEt4XbJAn_zHyeZRiV4CiEwMvy8KqTuDQ1UV0xbfEB1gARB4RYpVeTPlGk3t3zodU58AV_8RBQLKlGva0MHhPx8adnAiYfPKF3lYqfJxT3aPjlH8KWut354y7WWYghVoBqxhvn0ixWTEEyhfWTlYOBnvCB11nImkxumoku_lEiaYQRjyg-0tnJgZNfL9fxIULkpePN6AIds-wed9eSRLhjlwlVqQwjKnfueu87iqUe" alt="Velvet Botanical Cleanser" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-stitch-original-src="7ab7714c271b9f7f===../../images/prod_cleanser.jpg">
+            </a>
+            <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Skincare</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mt-0.5">Velvet Botanical Cleanser</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums mt-1">$56.00</p>
+              </div>
+              <button type="button" class="quick-add-cross w-full py-2.5 rounded-sm border border-primary text-primary font-label text-label-lg uppercase hover:bg-primary hover:text-on-primary transition-colors" data-name="Velvet Botanical Cleanser" data-price="56" data-img="../../images/prod_cleanser.jpg" data-cat="Skincare · Facial Cleanser" data-meta="Size: 150 ml / 5.0 fl oz">
+                <span data-design-text-token="label-lg">Add to Bag</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-outline-variant rounded-sm overflow-hidden flex flex-col">
+            <a href="../product-detail/ProductDetail.html" class="aspect-[3/4] bg-surface-container-low overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzWbNDCbdVRFUt0NrkFgSgS1v8NzO4qocIVyeJBiiaX1dyayUMQVjsmrggkKBYnAGZgQUqbKvsts2qcbp-F_br7JsXVc2nG-yQZ7aokHyNKrC8vpSX_OUm7thXgJDU7fSI3_5J0OkiezP5v9Gy7HtqTrdSxhH1hwpag4FHH1n1CyuXnXC3Nzrz7SfSMlQSJpzpKAvDyaxm9vFeBG7kOkXyodA1SFnFAopupf1U0bX9mph5Cw" alt="Nectar Radiance Lip Gloss" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-stitch-original-src="fc81a0cc739bdb4e===../../images/prod_gloss.jpg">
+            </a>
+            <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Makeup</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mt-0.5">Nectar Radiance Lip Gloss</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums mt-1">$36.00</p>
+              </div>
+              <button type="button" class="quick-add-cross w-full py-2.5 rounded-sm border border-primary text-primary font-label text-label-lg uppercase hover:bg-primary hover:text-on-primary transition-colors" data-name="Nectar Radiance Lip Gloss" data-price="36" data-img="../../images/prod_gloss.jpg" data-cat="Makeup · Lip Gloss" data-meta="Shade: Champagne Nectar · 6 ml">
+                <span data-design-text-token="label-lg">Add to Bag</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-outline-variant rounded-sm overflow-hidden flex flex-col">
+            <a href="../product-detail/ProductDetail.html" class="aspect-[3/4] bg-surface-container-low overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkKpY6lgkxnpfUy5ECWF1uiD1GigVALjmDbmAYtUSiLtOPtHBXxeovnWCaBFZOewgdjfovqI_kr7ZRwj2blOHjEks1brMnE1T5UCvYFLNoF_SaOV967k2y3kn0op5uqXiD9RD_j50JqFciwp6aYaY-SKvlsghSz9X_kunSLVSzu86mKvvLxTjMcJCJ_7FBEg6VGncLk4nD_EFq1OvZ3yGgKo4k-ivxqXPzypxijbt4vfnuQE9n" alt="Atelier Quartet Eyeshadow" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-stitch-original-src="2431edcda34f8cce===../../images/prod_palette.jpg">
+            </a>
+            <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Makeup</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mt-0.5">Atelier Quartet Eyeshadow</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums mt-1">$68.00</p>
+              </div>
+              <button type="button" class="quick-add-cross w-full py-2.5 rounded-sm border border-primary text-primary font-label text-label-lg uppercase hover:bg-primary hover:text-on-primary transition-colors" data-name="Atelier Quartet Eyeshadow" data-price="68" data-img="../../images/prod_palette.jpg" data-cat="Makeup · Eye Palette" data-meta="Palette: Lavender Dusk · 8 g">
+                <span data-design-text-token="label-lg">Add to Bag</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-charcoal text-pure-white pt-section pb-10">
+    <div class="max-w-[1280px] mx-auto px-page-margin-mobile lg:px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-12 border-b border-outline">
+        <div class="md:col-span-4 flex flex-col gap-3">
+          <span data-design-text-token="headline-md" class="font-display text-headline-md tracking-widest uppercase text-pure-white">AURELIA</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-lavender max-w-xs">
+            The Art of Everyday Beauty. Luxury skincare and colour cosmetics crafted for modern rituals.
+          </p>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-3">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-champagne-gold uppercase">Shop</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-pure-white">
+            <li><a href="../skincare/Skincare.html" class="hover:text-soft-lavender transition-colors">Skincare</a></li>
+            <li><a href="../makeup/Makeup.html" class="hover:text-soft-lavender transition-colors">Makeup</a></li>
+            <li><a href="../new-arrivals/NewArrivals.html" class="hover:text-soft-lavender transition-colors">New Arrivals</a></li>
+            <li><a href="../bestsellers/Bestsellers.html" class="hover:text-soft-lavender transition-colors">Bestsellers</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-3">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-champagne-gold uppercase">Brand</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-pure-white">
+            <li><a href="../about-us/AboutUs.html" class="hover:text-soft-lavender transition-colors">About Us</a></li>
+            <li><a href="../beauty-journal/BeautyJournal.html" class="hover:text-soft-lavender transition-colors">Beauty Journal</a></li>
+            <li><a href="../my-account/MyAccount.html" class="hover:text-soft-lavender transition-colors">My Account</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-3">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-champagne-gold uppercase">Customer Care</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-pure-white">
+            <li><a href="../contact-us/ContactUs.html" class="hover:text-soft-lavender transition-colors">Contact Us</a></li>
+            <li><a href="../contact-us/ContactUs.html#faq" class="hover:text-soft-lavender transition-colors">Shipping &amp; Returns</a></li>
+            <li><a href="../contact-us/ContactUs.html" class="hover:text-soft-lavender transition-colors">Instagram · @aureliabeauty</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-body-sm text-soft-lavender">
+        <p data-design-text-token="body-sm">© 2026 AURELIA Beauty. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="../contact-us/ContactUs.html" class="hover:text-pure-white transition-colors">Privacy Policy</a>
+          <a href="../contact-us/ContactUs.html" class="hover:text-pure-white transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" hidden role="status" class="fixed bottom-6 right-6 z-50 bg-primary text-on-primary px-5 py-3 rounded-sm font-body text-body-sm">
+    Updated your Shopping Bag.
+  </div>
+
+  <script>
+    (function () {
+      var discountRate = 0;
+      var toast = document.getElementById('toast');
+      var toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.hidden = false;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.hidden = true; }, 2200);
+      }
+
+      function formatCurrency(num) {
+        return '$' + num.toFixed(2);
+      }
+
+      function recalculate() {
+        var items = document.querySelectorAll('.bag-item');
+        var subtotal = 0;
+        var totalQty = 0;
+
+        items.forEach(function (item) {
+          var price = parseFloat(item.getAttribute('data-price'));
+          var qty = parseInt(item.getAttribute('data-qty'), 10);
+          var lineTotal = price * qty;
+          subtotal += lineTotal;
+          totalQty += qty;
+          item.querySelector('.qty-val').textContent = qty;
+          item.querySelector('.item-line-total').textContent = formatCurrency(lineTotal);
+        });
+
+        document.getElementById('header-bag-count').textContent = totalQty;
+
+        var emptyState = document.getElementById('empty-bag-state');
+        var bagGrid = document.getElementById('bag-grid');
+        if (items.length === 0) {
+          emptyState.hidden = false;
+          bagGrid.hidden = true;
+          return;
+        } else {
+          emptyState.hidden = true;
+          bagGrid.hidden = false;
+        }
+
+        var discount = subtotal * discountRate;
+        var afterDiscount = subtotal - discount;
+        var shipping = afterDiscount >= 95 ? 0 : 12;
+        var tax = afterDiscount * 0.08;
+        var total = afterDiscount + shipping + tax;
+
+        document.getElementById('summary-subtotal').textContent = formatCurrency(subtotal);
+        document.getElementById('summary-tax').textContent = formatCurrency(tax);
+        document.getElementById('summary-total').textContent = formatCurrency(total);
+
+        var discountRow = document.getElementById('summary-discount-row');
+        if (discount > 0) {
+          discountRow.hidden = false;
+          document.getElementById('summary-discount').textContent = '-' + formatCurrency(discount);
+        } else {
+          discountRow.hidden = true;
+        }
+
+        var shippingEl = document.getElementById('summary-shipping');
+        var statusText = document.getElementById('shipping-status-text');
+        var progressBar = document.getElementById('shipping-progress-bar');
+        if (shipping === 0) {
+          shippingEl.textContent = 'Complimentary';
+          shippingEl.className = 'text-primary';
+          statusText.innerHTML = 'You have unlocked <strong class="font-semibold text-primary">complimentary luxury shipping</strong>.';
+          progressBar.style.width = '100%';
+        } else {
+          shippingEl.textContent = formatCurrency(shipping);
+          shippingEl.className = 'text-on-surface tabular-nums';
+          var remaining = Math.max(0, 95 - afterDiscount);
+          var pct = Math.min(100, Math.round((afterDiscount / 95) * 100));
+          statusText.innerHTML = 'Add <strong class="font-semibold text-primary">' + formatCurrency(remaining) + '</strong> more for complimentary shipping.';
+          progressBar.style.width = pct + '%';
+        }
+      }
+
+      document.getElementById('bag-items-container').addEventListener('click', function (e) {
+        var item = e.target.closest('.bag-item');
+        if (!item) return;
+
+        if (e.target.closest('.qty-inc')) {
+          var qty = parseInt(item.getAttribute('data-qty'), 10) + 1;
+          item.setAttribute('data-qty', qty);
+          recalculate();
+        } else if (e.target.closest('.qty-dec')) {
+          var curr = parseInt(item.getAttribute('data-qty'), 10);
+          if (curr > 1) {
+            item.setAttribute('data-qty', curr - 1);
+            recalculate();
+          }
+        } else if (e.target.closest('.remove-item-btn')) {
+          item.remove();
+          recalculate();
+          showToast('Item removed from your Shopping Bag.');
+        } else if (e.target.closest('.save-wishlist-btn')) {
+          item.remove();
+          recalculate();
+          showToast('Saved to your Wishlist.');
+        }
+      });
+
+      document.getElementById('promo-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var code = document.getElementById('promo-input').value.trim().toUpperCase();
+        var feedback = document.getElementById('promo-feedback');
+        feedback.hidden = false;
+        if (code === 'AURELIA15' || code === 'VELVET10') {
+          discountRate = code === 'AURELIA15' ? 0.15 : 0.10;
+          feedback.textContent = 'Code ' + code + ' applied.';
+          feedback.className = 'font-body text-body-sm text-primary';
+          recalculate();
+        } else {
+          feedback.textContent = 'Code not recognized. Try AURELIA15 for 15% off.';
+          feedback.className = 'font-body text-body-sm text-error';
+        }
+      });
+
+      var sampleBoxes = document.querySelectorAll('.sample-checkbox');
+      sampleBoxes.forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          var checked = document.querySelectorAll('.sample-checkbox:checked');
+          if (checked.length > 2) {
+            cb.checked = false;
+            showToast('You may select up to 2 complimentary samples.');
+            return;
+          }
+          document.getElementById('sample-count-label').textContent = checked.length + ' of 2 Selected';
+          sampleBoxes.forEach(function (box) {
+            var card = box.closest('.sample-option');
+            if (box.checked) {
+              card.classList.remove('border-outline-variant');
+              card.classList.add('border-primary');
+            } else {
+              card.classList.remove('border-primary');
+              card.classList.add('border-outline-variant');
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('.quick-add-cross').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var name = btn.getAttribute('data-name');
+          var price = btn.getAttribute('data-price');
+          var img = btn.getAttribute('data-img');
+          var cat = btn.getAttribute('data-cat');
+          var meta = btn.getAttribute('data-meta');
+          var container = document.getElementById('bag-items-container');
+          var article = document.createElement('article');
+          article.className = 'bag-item py-6 flex flex-col sm:flex-row gap-6';
+          article.setAttribute('data-price', price);
+          article.setAttribute('data-qty', '1');
+          article.innerHTML =
+            '<a href="../product-detail/ProductDetail.html" class="w-28 sm:w-32 aspect-[3/4] bg-surface-container-low rounded-sm overflow-hidden shrink-0">' +
+              '<img src="' + img + '" alt="' + name + '" class="w-full h-full object-cover">' +
+            '</a>' +
+            '<div class="flex-1 flex flex-col justify-between gap-4">' +
+              '<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">' +
+                '<div class="flex flex-col gap-1">' +
+                  '<span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">' + cat + '</span>' +
+                  '<a href="../product-detail/ProductDetail.html" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface hover:text-primary transition-colors">' + name + '</a>' +
+                  '<p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">' + meta + '</p>' +
+                '</div>' +
+                '<p data-design-text-token="title-lg" class="item-line-total font-title text-title-lg text-on-surface tabular-nums">$' + parseFloat(price).toFixed(2) + '</p>' +
+              '</div>' +
+              '<div class="flex flex-wrap items-center justify-between gap-4">' +
+                '<div class="inline-flex items-center border border-outline rounded-sm">' +
+                  '<button type="button" aria-label="Decrease quantity" class="qty-dec w-9 h-9 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span></button>' +
+                  '<span data-design-text-token="label-lg" class="qty-val w-10 text-center font-label text-label-lg tabular-nums">1</span>' +
+                  '<button type="button" aria-label="Increase quantity" class="qty-inc w-9 h-9 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span></button>' +
+                '</div>' +
+                '<div class="flex items-center gap-5">' +
+                  '<button type="button" class="save-wishlist-btn inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant hover:text-primary uppercase transition-colors"><span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span><span data-design-text-token="label-sm">Save for Later</span></button>' +
+                  '<button type="button" class="remove-item-btn inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant hover:text-error uppercase transition-colors"><span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_outline</span><span data-design-text-token="label-sm">Remove</span></button>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          container.appendChild(article);
+          recalculate();
+          showToast(name + ' added to your Shopping Bag.');
+        });
+      });
+
+      recalculate();
+    })();
+  </script>
+
+
+</body></html>
